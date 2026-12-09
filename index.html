@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Canlı Giriş / Çıkış Sinyal Motoru</title>
+  <title>Global Piyasa, Proje & Bilanço İstihbarat Paneli</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -34,8 +34,8 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding: 12px 12px 28px;
-      max-width: 680px;
+      padding: 10px 10px 28px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
@@ -44,13 +44,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-weight: 800;
       font-size: 13px;
     }
@@ -61,7 +61,7 @@
       border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 8px var(--green);
-      animation: pulse 1.4s infinite;
+      animation: pulse 1.2s infinite;
     }
 
     @keyframes pulse {
@@ -72,20 +72,59 @@
     .timer-pill {
       background: var(--card-soft);
       border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 5px 9px;
+      color: var(--green);
+      padding: 4px 8px;
       border-radius: 8px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* Sektör & Bölge Barı */
+    .region-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .region-tabs::-webkit-scrollbar { display: none; }
+
+    .reg-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 9px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .reg-btn.active {
+      background: var(--card-soft);
+      border-color: #3b82f6;
+      color: #ffffff;
     }
 
     /* Varlık Sekmeleri */
     .tabs {
-display: flex;
-      gap: 7px;
+      display: flex;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      display: flex;
+gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 9px;
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
@@ -93,13 +132,13 @@ display: flex;
     .tab {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
@@ -112,31 +151,28 @@ display: flex;
     }
 
     .tab-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
     }
 
-    /* DEV KARAR KUTUSU (NE YAPMALIYIM?) */
+    /* KARAR KUTUSU */
     .decision-banner {
-      border-radius: 14px;
-      padding: 14px 12px;
-      margin-bottom: 10px;
+      border-radius: 13px;
+      padding: 11px 10px;
+      margin-bottom: 9px;
       text-align: center;
       border: 2px solid var(--border);
-      transition: 0.25s;
     }
 
     .dec-long {
-      background: linear-gradient(180deg, rgba(16,185,129,0.25) 0%, rgba(6,78,59,0.35) 100%);
+      background: linear-gradient(180deg, rgba(16,185,129,0.25) 0%, rgba(6,78,59,0.38) 100%);
       border-color: var(--green);
-      box-shadow: 0 0 20px rgba(16,185,129,0.2);
     }
 
     .dec-short {
-      background: linear-gradient(180deg, rgba(239,68,68,0.25) 0%, rgba(127,29,29,0.35) 100%);
+      background: linear-gradient(180deg, rgba(239,68,68,0.25) 0%, rgba(127,29,29,0.38) 100%);
       border-color: var(--red);
-      box-shadow: 0 0 20px rgba(239,68,68,0.2);
     }
 
     .dec-wait {
@@ -145,9 +181,9 @@ display: flex;
     }
 
     .dec-exit {
-      background: linear-gradient(180deg, rgba(239,68,68,0.45) 0%, rgba(153,27,27,0.6) 100%);
+      background: linear-gradient(180deg, rgba(239,68,68,0.5) 0%, rgba(153,27,27,0.65) 100%);
       border-color: #fca5a5;
-      animation: flashAlert 1s infinite alternate;
+      animation: flashAlert 0.8s infinite alternate;
     }
 
     @keyframes flashAlert {
@@ -156,50 +192,47 @@ display: flex;
     }
 
     .dec-kicker {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.8px;
-      opacity: 0.9;
-      margin-bottom: 4px;
-      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
     }
 
     .dec-main {
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 900;
-      letter-spacing: 0.3px;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
 
     .dec-reason {
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 11.5px;
+      line-height: 1.35;
       color: #e2e8f0;
     }
 
-    /* Canlı Fiyat & Grafik Kartı */
+    /* Canlı Grafik & Fiyat Kartı */
     .hero-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
+      border-radius: 13px;
+      padding: 10px;
+      margin-bottom: 9px;
     }
 
     .price-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .asset-name {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
     }
 
     .asset-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
     }
 
@@ -208,67 +241,158 @@ display: flex;
     }
 
     .live-price {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
-      font-variant-numeric: tabular-nums;
     }
 
     .live-chg {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
     }
 
     .chart-wrap {
       width: 100%;
-      height: 250px;
-      border-radius: 10px;
+      height: 235px;
+      border-radius: 9px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #0f172a;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    /* Canlı İndikatör Ölçerler */
     .metrics {
-display: grid;
+      display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      gap: 6px;
     }
 
     .m-box {
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 6px;
+      border-radius: 8px;
+      padding: 6px 5px;
       text-align: center;
     }
 
     .m-lbl {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--muted);
       font-weight: 700;
-      margin-bottom: 3px;
     }
 
     .m-val {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
+      margin-top: 2px;
     }
 
-    /* Aktif Pozisyon Takip Kutusu */
+    /* ŞİRKET PROJE, YATIRIM & BORÇ/NAKİT RÖNTGENİ KARTI */
+    .intel-card {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 9px;
+    }
+
+    .intel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .intel-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: #60a5fa;
+      letter-spacing: 0.3px;
+    }
+
+    .health-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .health-ok { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.35); }
+    .health-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+    .health-risk { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
+
+    .intel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .intel-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px;
+    }
+
+    .intel-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .intel-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #f1f5f9;
+    }
+
+    .project-box {
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 9px;
+      padding: 9px;
+    }
+
+    .project-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .proj-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #93c5fd;
+    }
+
+    .proj-stage {
+      font-size: 10px;
+      font-weight: 800;
+      background: #1d4ed8;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Pozisyon Takip */
     .pos-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 10px;
+      padding: 10px;
+      margin-bottom: 9px;
     }
 
     .pos-title {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       display: flex;
       justify-content: space-between;
     }
@@ -282,7 +406,7 @@ display: grid;
     .btn-pos {
       border: none;
       padding: 11px 8px;
-      border-radius: 10px;
+      border-radius: 9px;
       font-size: 12px;
       font-weight: 800;
       color: #fff;
@@ -291,64 +415,24 @@ display: grid;
 
     .btn-long-in { background: #059669; }
     .btn-short-in { background: #dc2626; }
-    .btn-close-pos {
-      grid-column: span 2;
-      background: #334155;
-      border: 1px solid #64748b;
-    }
 
     .pos-status {
-      margin-top: 8px;
       padding: 8px;
       border-radius: 8px;
-      background: var(--card-soft);
+background: var(--card-soft);
       font-size: 12px;
       display: none;
       justify-content: space-between;
       align-items: center;
     }
 
-    /* 6 Ajan Canlı Özeti */
-    .agents-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .agent-card {
+    /* TradingView Canlı AL/SAT İbre */
+    .tv-ta-wrap {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px;
-    }
-
-    .agent-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .agent-name {
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .agent-tag {
-      font-size: 9px;
-      font-weight: 800;
-      padding: 2px 5px;
-      border-radius: 5px;
-    }
-
-    .tag-up { background: var(--green-bg); color: var(--green); }
-    .tag-down { background: var(--red-bg); color: var(--red); }
-    .tag-flat { background: var(--amber-bg); color: var(--amber); }
-
-    .agent-desc {
-      font-size: 11px;
-      line-height: 1.35;
-      color: #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 340px;
     }
   </style>
 </head>
@@ -357,27 +441,39 @@ display: grid;
   <div class="topbar">
     <div class="brand">
       <span class="live-dot"></span>
-      <span>CANLI GİRİŞ / ÇIKIŞ RADARI</span>
+      <span>GLOBAL PİYASA, PROJE & BİLANÇO RADARI</span>
     </div>
-    <div class="timer-pill" id="syncStatus">Canlı Bağlanıyor...</div>
+    <div class="timer-pill" id="syncStatus">● 1D / 5SN CANLI</div>
+  </div>
+
+  <!-- Sektör & Bölge Kategorileri -->
+  <div class="region-tabs">
+    <button class="reg-btn active" onclick="setRegion('defense', this)">🛡️ Savunma Sanayii</button>
+    <button class="reg-btn" onclick="setRegion('robot', this)">🤖 Robotik & AI</button>
+    <button class="reg-btn" onclick="setRegion('pharma', this)">💊 İlaç & Biyotek</button>
+    <button class="reg-btn" onclick="setRegion('const', this)">🏗️ İnşaat & GYO</button>
+    <button class="reg-btn" onclick="setRegion('ipo', this)">🆕 Yeni Halka Arzlar</button>
+    <button class="reg-btn" onclick="setRegion('crypto', this)">🪙 Kripto (7/24)</button>
+    <button class="reg-btn" onclick="setRegion('metal', this)">🥇 Altın & Gümüş</button>
+    <button class="reg-btn" onclick="setRegion('global', this)">🌍 ABD / Çin / Ortadoğu</button>
   </div>
 
   <!-- Varlık Sekmeleri -->
   <div class="tabs" id="tabsContainer"></div>
 
-  <!-- ANA KARAR KUTUSU: LONG GİR / SHORT GİR / SAT -->
-  <div class="decision-banner dec-wait" id="decisionBanner">
-    <div class="dec-kicker" id="decKicker">CANLI SİNYAL MOTORU ANALİZ EDİYOR</div>
-    <div class="dec-main" id="decMain">⏳ VERİ ALINIYOR...</div>
-    <div class="dec-reason" id="decReason">Anlık fiyat ve kısa vadeli dönüş kırılımı hesaplanıyor.</div>
+  <!-- ANA KARAR KUTUSU -->
+  <div class="decision-banner dec-long" id="decisionBanner">
+    <div class="dec-kicker" id="decKicker">1 DAKİKALIK SİNYAL MOTORU</div>
+    <div class="dec-main" id="decMain">🟢 VERİ HESAPLANIYOR...</div>
+    <div class="dec-reason" id="decReason">Canlı fiyat akışı bağlanıyor...</div>
   </div>
 
-  <!-- Canlı Fiyat ve TradingView Grafik -->
+  <!-- Canlı Grafik & Fiyat -->
   <div class="hero-card">
     <div class="price-row">
       <div>
-        <div class="asset-name" id="assetTitle">GRAM ALTIN (TL)</div>
-        <div class="asset-sub" id="assetSub">Canlı Piyasa Akışı • 15sn Güncelleme</div>
+        <div class="asset-name" id="assetTitle">ASELSAN (ASELS)</div>
+        <div class="asset-sub" id="assetSub">BIST 30 • Savunma Sanayii</div>
       </div>
       <div class="live-price-box">
         <div class="live-price" id="livePrice">--</div>
@@ -389,25 +485,52 @@ display: grid;
 
     <div class="metrics">
       <div class="m-box">
-<div class="m-lbl">CANLI RSI (14)</div>
+        <div class="m-lbl">1D RSI (14)</div>
         <div class="m-val" id="mRsi">--</div>
       </div>
       <div class="m-box">
-        <div class="m-lbl">TREND MOMENTUM</div>
+        <div class="m-lbl">1D MOMENTUM</div>
         <div class="m-val" id="mMom">--</div>
       </div>
       <div class="m-box">
-        <div class="m-lbl">OTOMATİK STOP</div>
+        <div class="m-lbl">HIZLI STOP</div>
         <div class="m-val" id="mStop" style="color:var(--red);">--</div>
       </div>
     </div>
   </div>
 
-  <!-- POZİSYON TAKİP (GİRDİM -> NE ZAMAN SATAYIM?) -->
+  <!-- ŞİRKET PROJE, YATIRIM & BORÇ/NAKİT DURUMU KARTI -->
+  <div class="intel-card" id="intelCard">
+    <div class="intel-header">
+      <span class="intel-title">🏢 ŞİRKET PROJE, YATIRIM & BORÇ RÖNTGENİ</span>
+      <span class="health-pill health-ok" id="healthBadge">NAKİT GÜÇLÜ</span>
+    </div>
+
+    <div class="intel-grid">
+      <div class="intel-box">
+        <div class="intel-lbl">💰 GÜNCEL NAKİT & BORÇ DURUMU</div>
+        <div class="intel-val" id="debtText">--</div>
+      </div>
+      <div class="intel-box">
+        <div class="intel-lbl">📊 BORÇ ÖDEME KAPASİTESİ</div>
+        <div class="intel-val" id="payCapText">--</div>
+      </div>
+    </div>
+
+    <div class="project-box">
+      <div class="project-status-row">
+        <span class="proj-tag">🚀 AÇIKLANAN YATIRIMLAR & GELECEK PROJELERİ</span>
+        <span class="proj-stage" id="projStage">AKTİF BÜYÜME</span>
+      </div>
+      <div class="intel-val" id="projectText">--</div>
+    </div>
+  </div>
+
+  <!-- POZİSYON TAKİP -->
   <div class="pos-card">
     <div class="pos-title">
-      <span>POZİSYON ÇIKIŞ (SAT) ASİSTANI</span>
-      <span id="posHint">Girdiğinde tıkla, dönüşte uyarsın</span>
+      <span>1D POZİSYON ÇIKIŞ (SAT) ASİSTANI</span>
+      <span>Girdiğinde dokun, dönüşte uyarsın</span>
     </div>
     <div class="pos-btns" id="posBtns">
       <button class="btn-pos btn-long-in" onclick="enterPosition('LONG')">🟢 ŞİMDİ LONG GİRDİM</button>
@@ -415,39 +538,284 @@ display: grid;
     </div>
     <div class="pos-status" id="posStatus">
       <span id="posInfo">Aktif İşlem Yok</span>
-      <button onclick="closePosition()" style="background:#ef4444;border:none;color:#fff;padding:5px 9px;border-radius:6px;font-weight:800;font-size:11px;cursor:pointer;">Pozisyonu Kapat</button>
+      <button onclick="closePosition()" style="background:#ef4444;border:none;color:#fff;padding:6px 10px;border-radius:6px;font-weight:800;font-size:11px;cursor:pointer;">Pozisyonu Kapat</button>
     </div>
   </div>
 
-  <!-- 6 Ajan Dinamik Kartlar -->
-  <div class="agents-grid" id="agentsGrid"></div>
+  <!-- TradingView 1D AL/SAT İbresi -->
+  <div class="tv-ta-wrap" id="tvTaContainer"></div>
 
   <script src="https://s3.tradingview.com/tv.js"></script>
   <script>
     const ASSETS = [
-      { id: "GAUTRY", short: "GRAM ALTIN", title: "GRAM ALTIN (TL)", tv: "FX_IDC:XAUTRYG", yahoo: "GC=F", isGram: "XAU", unit: "₺" },
-      { id: "XAUUSD", short: "ONS ALTIN", title: "ONS ALTIN (XAU/USD)", tv: "OANDA:XAUUSD", yahoo: "GC=F", unit: "$" },
-      { id: "XAGTRY", short: "GRAM GÜMÜŞ", title: "GRAM GÜMÜŞ (TL)", tv: "FX_IDC:XAGTRYG", yahoo: "SI=F", isGram: "XAG", unit: "₺" },
-      { id: "XAGUSD", short: "ONS GÜMÜŞ", title: "ONS GÜMÜŞ (XAG/USD)", tv: "OANDA:XAGUSD", yahoo: "SI=F", unit: "$" },
-      { id: "XU100", short: "BIST 100", title: "BIST 100 ENDEKSİ", tv: "BIST:XU100", yahoo: "XU100.IS", unit: "" },
-      { id: "THYAO", short: "THYAO", title: "TÜRK HAVA YOLLARI", tv: "BIST:THYAO", yahoo: "THYAO.IS", unit: "₺" },
-      { id: "AKBNK", short: "AKBNK", title: "AKBANK", tv: "BIST:AKBNK", yahoo: "AKBNK.IS", unit: "₺" },
-      { id: "ASELS", short: "ASELS", title: "ASELSAN", tv: "BIST:ASELS", yahoo: "ASELS.IS", unit: "₺" },
-      { id: "EREGL", short: "EREGL", title: "EREĞLİ DEMİR ÇELİK", tv: "BIST:EREGL", yahoo: "EREGL.IS", unit: "₺" }
+      // 1. SAVUNMA SANAYİİ (TR & ABD)
+      {
+        id: "ASELS", reg: "defense", short: "ASELSAN (TR)", title: "ASELSAN (BIST: ASELS)", sub: "Türkiye Savunma Devi • İhracat & Radar Sistemleri",
+        tv: "BIST:ASELS", yahoo: "ASELS.IS", unit: "₺",
+        health: "ok", healthLabel: "BAKİYE SİPARİŞ GÜÇLÜ",
+        debt: "Net Borç/FAVÖK 0.8x seviyesinde; kamu ve ihracat tahsilatlarıyla nakit akışı düzenli.",
+        payCap: "Borçlarını kendi faaliyet nakdiyle rahatlıkla çevirebiliyor, finansman krizi riski yok.",
+        stage: "12+ MİLYAR $ SİPARİŞ",
+        projects: "Çelik Kubbe hava savunma entegrasyonu, AESA burun radarları, KIZILELMA/KAAN aviyonik sistemleri ve yeni radar üretim tesisleri yatırımı devam ediyor."
+      },
+      {
+        id: "SDTTR", reg: "defense", short: "SDT UZAY (TR)", title: "SDT UZAY VE SAVUNMA (SDTTR)", sub: "BIST • Uydu, Radar & Elektronik Harp",
+        tv: "BIST:SDTTR", yahoo: "SDTTR.IS", unit: "₺",
+        health: "ok", healthLabel: "NET NAKİT POZİSYONU",
+        debt: "Kasasında net nakit fazlası bulunan, düşük finansal borçlu bilanço yapısına sahip.",
+        payCap: "Kısa vadeli borç ödeme sorunu yok; halka arz ve proje avanslarıyla özsermaye güçlü.",
+        stage: "YENİ TESİS & İHRACAT",
+        projects: "Ankara Uzay ve Havacılık İhtisas OSB'de yeni üretim kampüsü yatırımı ve uydu yer istasyonu / akıllı mühimmat güdüm sistemleri ihracatı sürüyor."
+      },
+      {
+        id: "PLTR", reg: "defense", short: "PALANTIR (ABD)", title: "PALANTIR TECHNOLOGIES (NYSE: PLTR)", sub: "ABD Savunma & Yapay Zeka Yazılım Devi",
+        tv: "NYSE:PLTR", yahoo: "PLTR", unit: "$",
+        health: "ok", healthLabel: "SIFIR BORÇ / 4+ MİLYAR $ NAKİT",
+        debt: "Kasasında 4 milyar doların üzerinde nakit ve kısa vadeli yatırım var; finansal borcu sıfıra yakın.",
+        payCap: "Borç ödeme riski bulunmuyor; yüksek serbest nakit akışı üretiyor.",
+        stage: "PENTAGON & NATO SÖZLEŞMELERİ",
+        projects: "ABD Ordusu TITAN yapay zeka savaş alanı projesi, Maven akıllı hedefleme sistemi ve ticari AIP platformu kurumsal büyümesi hızla ilerliyor."
+      },
+      {
+        id: "AVAV", reg: "defense", short: "AEROVIRONMENT (ABD)", title: "AEROVIRONMENT (NASDAQ: AVAV)", sub: "ABD Kamikaze İHA & Otonom Sistemler",
+        tv: "NASDAQ:AVAV", yahoo: "AVAV", unit: "$",
+        health: "ok", healthLabel: "DÜŞÜK BORÇ / HIZLI BÜYÜME",
+        debt: "Düşük borçluluk oranı ve artan ABD Savunma Bakanlığı siparişleriyle sağlıklı nakit akışı.",
+        payCap: "Kısa vadeli yükümlülüklerini rahat karşılıyor; üretim kapasitesi artırılıyor.",
+        stage: "SWITCHBLADE İHA TESLİMATI",
+        projects: "Switchblade 600 dolanan mühimmat sistemleri için ABD Ordusu ile yapılan yaklaşık 1 milyar dolarlık çok yıllı teslimat ve yeni insansız kara/hava araçları projeleri."
+      },
+
+      // 2. ROBOTİK & YAPAY ZEKA (ABD & TR)
+      {
+        id: "ISRG", reg: "robot", short: "INTUITIVE ROBOT (ABD)", title: "INTUITIVE SURGICAL (NASDAQ: ISRG)", sub: "Cerrahi Robotik Dünya Lideri • Da Vinci 5",
+        tv: "NASDAQ:ISRG", yahoo: "ISRG", unit: "$",
+        health: "ok", healthLabel: "7+ MİLYAR $ NAKİT / SIFIR BORÇ",
+        debt: "Borcu bulunmayan, kasasında 7 milyar doların üzerinde nakit tutan en sağlam teknoloji bilançolarından.",
+        payCap: "Tamamen kendi nakit akışıyla yeni robot nesillerini finanse ediyor.",
+        stage: "DA VINCI 5 KURULUMU",
+        projects: "Yeni nesil Da Vinci 5 cerrahi robot sistemlerinin dünya genelindeki hastanelere kurulumu ve tek kullanımlık robotik enstrüman satışları büyüyor."
+      },
+      {
+        id: "SYM", reg: "robot", short: "SYMBOTIC ROBOT (ABD)", title: "SYMBOTIC INC (NASDAQ: SYM)", sub: "Yapay Zeka Destekli Depo & Lojistik Robotları",
+        tv: "NASDAQ:SYM", yahoo: "SYM", unit: "$",
+        health: "ok", healthLabel: "YÜKSEK NAKİT / SIFIR BORÇ",
+        debt: "Uzun vadeli banka borcu yok; Walmart ve büyük perakende devlerinden alınan proje peşinatlarıyla nakit güçlü.",
+        payCap: "Borç baskısı altında değil; kurulum hızı arttıkça kârlılık marjı genişliyor.",
+        stage: "22+ MİLYAR $ SİPARİŞ DEFTERİ",
+        projects: "Walmart'ın 42 bölgesel dağıtım merkezinin tamamen otonom yapay zeka robotlarıyla otomasyonu ve yeni GreenBox depo-hizmet ortaklığı."
+      },
+      {
+        id: "NVDA", reg: "robot", short: "NVIDIA AI/ROBOT", title: "NVIDIA CORP (NASDAQ: NVDA)", sub: "Yapay Zeka Çipleri & İnsansı Robot Platformu",
+        tv: "NASDAQ:NVDA", yahoo: "NVDA", unit: "$",
+        health: "ok", healthLabel: "DEV NAKİT AKIŞI",
+        debt: "On milyarlarca dolarlık nakit rezervi ve çeyreklik rekor serbest nakit akışı ile borç sorunu yok.",
+        payCap: "Borçlarının katbekat üzerinde nakit üretiyor ve kendi hisselerini geri alıyor.",
+        stage: "BLACKWELL & PROJECT GR00T",
+        projects: "Blackwell yapay zeka veri merkezi çipleri ve insansı robotlar için geliştirilen Project GR00T / Jetson Thor robotik beyin platformu yatırımları."
+      },
+      {
+        id: "MIATK", reg: "robot", short: "MİA TEKNOLOJİ (TR)", title: "MİA TEKNOLOJİ (BIST: MIATK)", sub: "Türkiye • Yapay Zeka, Savunma & Akıllı Sistemler",
+        tv: "BIST:MIATK", yahoo: "MIATK.IS", unit: "₺",
+        health: "ok", healthLabel: "DÜŞÜK BORÇ / YÜKSEK MARJ",
+        debt: "Düşük finansal borçluluk ve yüksek yazılım faaliyet kâr marjı ile likit yapıya sahip.",
+        payCap: "Kısa vadeli borçlarını mevcut dönen varlıklarıyla rahat karşılıyor.",
+        stage: "YAPAY ZEKA & METAVERSE / SAVUNMA",
+        projects: "Biyometrik güvenlik sistemleri, sağlık bilişimi, elektrikli mobilite yazılımı ve NATO/savunma odaklı yapay zeka AR-GE projeleri."
+      },
+
+      // 3. İLAÇ & BİYOTEKNOLOJİ (ABD & TR)
+      {
+        id: "LLY", reg: "pharma", short: "ELI LILLY (ABD)", title: "ELI LILLY AND CO (NYSE: LLY)", sub: "Dünyanın En Değerli İlaç Devi • Obezite & Onkoloji",
+        tv: "NYSE:LLY", yahoo: "LLY", unit: "$",
+        health: "ok", healthLabel: "GÜÇLÜ NAKİT / DEV YATIRIM",
+        debt: "Artan ilaç satış gelirleriyle borç çevirme oranı çok yüksek; yatırım yapılabilir en üst kredi notuna sahip.",
+        payCap: "Borç ödemede hiçbir sıkıntı yok; nakit akışı yeni fabrika yatırımlarını rahat karşılıyor.",
+        stage: "18+ MİLYAR $ FABRİKA YATIRIMI",
+        projects: "Mounjaro/Zepbound üretim kapasitesini iki katına çıkarmak için ABD ve Avrupa'da kurulan dev üretim tesisleri ve yeni nesil Alzheimer/Onkoloji ilaç fazları."
+      },
+      {
+        id: "NVO", reg: "pharma", short: "NOVO NORDISK (AVRUPA/ABD)", title: "NOVO NORDISK (NYSE: NVO)", sub: "Diyabet & Obezite Tedavisi Lideri",
+        tv: "NYSE:NVO", yahoo: "NVO", unit: "$",
+        health: "ok", healthLabel: "YÜKSEK NAKİT & KÂRLILIK",
+        debt: "Düşük borç oranı ve %40'ın üzerindeki faaliyet kâr marjı ile son derece sağlam bilanço.",
+        payCap: "Borç ödeme kapasitesi çok yüksek; temettü ve hisse geri alımı sürdürüyor.",
+        stage: "ÜRETİM KAPASİTESİ ARTIŞI",
+        projects: "Ozempic ve Wegovy küresel arzını büyütmek için Catalent üretim tesislerinin devralınması ve yeni nesil CagriSema Faz-3 klinik çalışmaları."
+      },
+      {
+        id: "GENIL", reg: "pharma", short: "GEN İLAÇ (TR)", title: "GEN İLAÇ VE SAĞLIK (BIST: GENIL)", sub: "Türkiye • Nadir Hastalıklar & Biyoteknoloji",
+        tv: "BIST:GENIL", yahoo: "GENIL.IS", unit: "₺",
+        health: "ok", healthLabel: "İHRACAT & ÜRETİM ODAKLI",
+        debt: "Stok ve ticari alacak döngüsü kamu/SGK ödemelerine bağlı; finansal borç yönetimi dengeli.",
+        payCap: "Faaliyet kârı ile finansman giderlerini karşılayabiliyor; kur farkı riskini ihracatla dengeliyor.",
+        stage: "ANKARA BİYOTEKNOLOJİ TESİSİ",
+        projects: "Yüksek katma değerli nadir hastalık ilaçlarının yerli üretimi için Ankara'da kurulan biyoteknolojik ilaç üretim tesisi ve Orta Asya/Balkanlar ihracatı."
+      },
+
+      // 4. İNŞAAT & GYO (BORÇ & PROJE RÖNTGENİ)
+      {
+id: "ENKAI", reg: "const", short: "ENKA İNŞAAT (TR)", title: "ENKA İNŞAAT VE SANAYİ (BIST: ENKAI)", sub: "Global Müteahhitlik & Enerji • Nakit Kralı",
+        tv: "BIST:ENKAI", yahoo: "ENKAI.IS", unit: "₺",
+        health: "ok", healthLabel: "5+ MİLYAR $ NAKİT / SIFIR RİSK",
+        debt: "Borsa İstanbul'un nakit pozisyonu en güçlü şirketi; kasasında milyarlarca dolarlık eurobond ve nakit var.",
+        payCap: "Borç ödeme sorunu kesinlikle yok; aksine faiz ve kupon geliri elde ediyor.",
+        stage: "AVRUPA & ORTADOĞU PROJELERİ",
+        projects: "Avrupa'da enerji santrali ve altyapı projeleri, yeni veri merkezi inşaatları ve yüksek doluluklu gayrimenkul portföyü ile kesintisiz iş alımı."
+      },
+      {
+        id: "EKGYO", reg: "const", short: "EMLAK KONUT (TR)", title: "EMLAK KONUT GYO (BIST: EKGYO)", sub: "Türkiye'nin En Büyük Gayrimenkul Yatırım Ortaklığı",
+        tv: "BIST:EKGYO", yahoo: "EKGYO.IS", unit: "₺",
+        health: "warn", healthLabel: "PROJE TESLİMİ & FAİZ HASSASİYETİ",
+        debt: "Devasa arsa stoğu ve devam eden şantiyeler nedeniyle yüksek işletme sermayesi kullanıyor; yüksek faiz ortamı konut satış hızını etkiliyor.",
+        payCap: "Arsa satış gelirleri ve hakedişlerle borcunu çeviriyor ancak nakit akışı proje teslim takvimine ve faiz indirimlerine duyarlı.",
+        stage: "YENİ İHALE & TESLİM DÖNEMİ",
+        projects: "İstanbul ve Anadolu'daki büyük ölçekli gelir paylaşımı projeleri, Fikirtepe/deprem bölgesi taahhüt işleri ve yeni arsa ihaleleri devam ediyor."
+      },
+      {
+        id: "TRGYO", reg: "const", short: "TORUNLAR GYO (TR)", title: "TORUNLAR GYO (BIST: TRGYO)", sub: "AVM, Ofis & Karma Konut Projeleri",
+        tv: "BIST:TRGYO", yahoo: "TRGYO.IS", unit: "₺",
+        health: "ok", healthLabel: "BORÇ AZALDI / KİRA GELİRİ GÜÇLÜ",
+        debt: "Geçmiş yıllardaki döviz borcunu büyük oranda eritti; AVM kira gelirleriyle düzenli nakit üretiyor.",
+        payCap: "Kira tahsilatları borç servisini rahatlıkla karşılıyor; geçmişe göre çok daha düşük kaldıraçlı.",
+        stage: "5. LEVENT & AVM DOLULUĞU",
+        projects: "5. Levent konut etabı teslimleri, Mall of İstanbul ve Torium AVM'lerde %98 üzeri doluluk oranı ile enflasyona endeksli kira artışı."
+      },
+
+      // 5. YENİ HALKA ARZLAR & BÜYÜME ŞİRKETLERİ
+      {
+        id: "ARM", reg: "ipo", short: "ARM HOLDINGS (ABD)", title: "ARM HOLDINGS PLC (NASDAQ: ARM)", sub: "Yeni Nesil Çip Mimarisi • Yapay Zeka Lisansları",
+        tv: "NASDAQ:ARM", yahoo: "ARM", unit: "$",
+        health: "ok", healthLabel: "SIFIR BORÇ / %95 BRÜT MARJ",
+        debt: "Halka arz sonrası kasası nakit dolu, finansal borcu bulunmuyor ve lisans modeliyle yüksek nakit üretiyor.",
+        payCap: "Borç riski yok; araştırma-geliştirme yatırımlarını kendi nakdiyle yapıyor.",
+        stage: "V9 AI MİMARİ GEÇİŞİ",
+        projects: "Tüm akıllı telefonlar ve yeni yapay zeka sunucu işlemcilerinde Armv9 lisans ücretlerinin iki katına çıkması ve bulut devleriyle özel çip anlaşmaları."
+      },
+      {
+        id: "RBRK", reg: "ipo", short: "RUBRIK AI (ABD)", title: "RUBRIK INC (NYSE: RBRK)", sub: "Yeni Halka Arz • Siber Güvenlik & Veri Koruması",
+        tv: "NYSE:RBRK", yahoo: "RBRK", unit: "$",
+        health: "warn", healthLabel: "HIZLI BÜYÜME / AR-GE YATIRIMI",
+        debt: "Halka arz geliriyle kasasında güçlü nakit var ancak agresif büyüme ve AR-GE harcamaları nedeniyle henüz net kâra geçiş aşamasında.",
+        payCap: "Mevcut nakit rezervi önümüzdeki yılların operasyonlarını ve borç ödemelerini rahat karşılıyor.",
+        stage: "BULUT GÜVENLİK ABONELİĞİ",
+        projects: "Microsoft destekli yapay zeka veri güvenliği platformu ve yıllık tekrarlayan abonelik gelirlerinde (ARR) %40 üzeri büyüme."
+      },
+      {
+        id: "OBAMS", reg: "ipo", short: "OBA MAKARNA (TR)", title: "OBA MAKARNA (BIST: OBAMS)", sub: "BIST • İhracat Lideri Gıda Üreticisi",
+        tv: "BIST:OBAMS", yahoo: "OBAMS.IS", unit: "₺",
+        health: "ok", healthLabel: "HALKA ARZ NAKDİ & İHRACAT",
+        debt: "Halka arz gelirinin önemli kısmı finansal borç kapatma ve işletme sermayesinde kullanıldı; 100+ ülkeye döviz bazlı ihracat yapıyor.",
+        payCap: "İhracat tahsilatları ile kısa vadeli yükümlülüklerini dengeli şekilde ödüyor.",
+        stage: "KAPASİTE & GÜNEŞ ENERJİSİ",
+        projects: "Sakarya ve Gaziantep fabrikalarında modernizasyon, üretim kapasitesi artışı ve maliyet düşürücü çatı GES (güneş enerjisi) yatırımları."
+      },
+
+      // 6. KRİPTO (7/24)
+      {
+        id: "BTC", reg: "crypto", short: "BITCOIN (BTC)", title: "BITCOIN (BTC/USDT)", sub: "Kripto Lideri • Spot ETF & Kurumsal Talep",
+        tv: "BINANCE:BTCUSDT", binance: "BTCUSDT", unit: "$",
+        health: "ok", healthLabel: "KURUMSAL ETF GİRİŞİ",
+        debt: "Merkeziyetsiz ağ; BlackRock ve Fidelity Spot ETF'leri üzerinden düzenli kurumsal fon girişi alıyor.",
+        payCap: "Arzı 21 milyon ile sınırlı; halving sonrası madenci satış baskısı azalmış durumda.",
+        stage: "7/24 KÜRESEL LİKİDİTE",
+        projects: "ABD ve küresel emeklilik fonlarının Bitcoin ETF tahsisleri ve kurumsal hazine rezervlerine eklenme süreci."
+      },
+      {
+        id: "ETH", reg: "crypto", short: "ETHEREUM (ETH)", title: "ETHEREUM (ETH/USDT)", sub: "Akıllı Kontrat & Tokenizasyon Ağı",
+        tv: "BINANCE:ETHUSDT", binance: "ETHUSDT", unit: "$",
+        health: "ok", healthLabel: "STAKING & KURUMSAL AĞ",
+        debt: "En büyük merkeziyetsiz finans (DeFi) ve gerçek dünya varlıkları (RWA) altyapısı.",
+        payCap: "Staking getirisi ve ağ işlem ücretleriyle ekosistem kendi kendini finanse ediyor.",
+        stage: "PECTRA GÜNCELLEMESİ",
+        projects: "Kurumsal fonların tahvil ve fon tokenizasyonu projeleri ile Katman-2 (Arbitrum/Base) ölçekleme güncellemeleri."
+      },
+      {
+        id: "SOL", reg: "crypto", short: "SOLANA (SOL)", title: "SOLANA (SOL/USDT)", sub: "Yüksek Hızlı Blokzincir • Yüksek Volatilite",
+        tv: "BINANCE:SOLUSDT", binance: "SOLUSDT", unit: "$",
+        health: "ok", healthLabel: "YÜKSEK İŞLEM HACMİ",
+        debt: "Düşük işlem maliyeti ve yüksek hızıyla bireysel ve kurumsal uygulama geliştiricilerini çekiyor.",
+        payCap: "Ağ aktivitesi ve merkeziyetsiz borsa hacmi tüm zamanların zirve seviyelerinde.",
+        stage: "FIREDANCER HIZ YÜKSELTMESİ",
+        projects: "Saniyede 1 milyon işlem kapasitesi hedefleyen Firedancer doğrulayıcı istemcisi ve mobil Web3 ekosistemi."
+      },
+
+      // 7. ALTIN & GÜMÜŞ
+      {
+        id: "GAUTRY", reg: "metal", short: "GRAM ALTIN", title: "GRAM ALTIN (TL)", sub: "Anlık Gram Altın / TL",
+        tv: "FX_IDC:XAUTRYG", binance: "PAXGUSDT", isGram: true, unit: "₺",
+        health: "ok", healthLabel: "MERKEZ BANKASI TALEBİ",
+        debt: "Karşı taraf veya iflas riski olmayan fiziki değer saklama aracı.",
+        payCap: "Ons altın ve Dolar/TL kurundaki hareketlerden çift yönlü destek alıyor.",
+        stage: "GÜVENLİ LİMAN TALEBİ",
+        projects: "Küresel merkez bankalarının rezerv çeşitlendirme alımları ve jeopolitik risk primleri."
+      },
+      {
+        id: "XAGTRY", reg: "metal", short: "GRAM GÜMÜŞ", title: "GRAM GÜMÜŞ (TL)", sub: "Anlık Gram Gümüş / TL • Sanayi + Değerli Metal",
+        tv: "FX_IDC:XAGTRYG", yahoo: "SI=F", isSilverGram: true, unit: "₺",
+        health: "ok", healthLabel: "ARZ AÇIĞI MEVCUT",
+        debt: "Küresel gümüş piyasası üst üste 4. yılında da fiziki arz açığı veriyor.",
+        payCap: "Hem değerli metal hem de endüstriyel hammadde olarak talep görüyor.",
+        stage: "GÜNEŞ PANELİ & AI TALEBİ",
+        projects: "Güneş enerjisi panelleri, elektrikli araç bataryaları ve yapay zeka veri merkezi donanımlarında artan fiziki gümüş tüketimi."
+      },
+
+      // 8. ABD / ÇİN / ORTADOĞU ENDEKSLERİ
+      {
+        id: "NDX", reg: "global", short: "NASDAQ 100 (ABD)", title: "NASDAQ 100 (ABD TEKNOLOJİ)", sub: "Apple, NVIDIA, Microsoft, Amazon Endeksi",
+        tv: "FOREXCOM:NSXUSD", yahoo: "^IXIC", unit: "$",
+        health: "ok", healthLabel: "KÂR BÜYÜMESİ GÜÇLÜ",
+        debt: "Endeksi taşıyan dev teknoloji şirketleri yüksek nakit rezervlerine sahip.",
+        payCap: "Yapay zeka yatırımlarını borçlanmadan kendi nakit akışlarıyla karşılıyorlar.",
+        stage: "YAPAY ZEKA SÜPER DÖNGÜSÜ",
+        projects: "Veri merkezi altyapı harcamaları, otonom sistemler ve kurumsal yazılım dönüşümü."
+      },
+      {
+        id: "HSI", reg: "global", short: "HANG SENG (ÇİN)", title: "HANG SENG ENDEKSİ (ÇİN / HK)", sub: "Alibaba, Tencent, BYD ve Çin Devleri",
+        tv: "HSI:HSI", yahoo: "^HSI", unit: "HK$",
+        health: "warn", healthLabel: "TEŞVİK PAKETİ & EMLAK RİSKİ",
+        debt: "Çin teknoloji şirketleri nakit zengini ancak Çin emlak sektöründeki borç krizi endekste dalgalanma yaratıyor.",
+        payCap: "Kamu teşvik paketleri ve faiz indirimleri piyasayı desteklemeye çalışıyor.",
+        stage: "EKONOMİK TEŞVİK DÖNEMİ",
+        projects: "Çin hükümetinin iç tüketimi canlandırma paketleri, elektrikli araç ve yerli yarı iletken yatırımları."
+      },
+      {
+        id: "TASI", reg: "global", short: "SUUDİ TASI (ORTADOĞU)", title: "TADAWUL ALL SHARE (SUUDİ ARABİSTAN)", sub: "Saudi Aramco & Vizyon 2030 Şirketleri",
+        tv: "TADAWUL:TASI", yahoo: "^TASI.SR", unit: "SAR",
+        health: "ok", healthLabel: "DEV KAMU YATIRIM FONU",
+        debt: "Kamu destekli dev şirketler düşük borç ve yüksek temettü verimiyle işlem görüyor.",
+        payCap: "Petrol ve kamu fonu (PIF) likiditesi projelerin finansmanını garanti altına alıyor.",
+        stage: "VİZYON 2030 MEGA PROJELER",
+        projects: "NEOM akıllı şehir altyapısı, turizm, yenilenebilir enerji ve petrokimya dönüşüm yatırımları."
+      }
     ];
 
-    let selectedId = "GAUTRY";
-    let marketCache = {}; // Her varlık için canlı fiyat, geçmiş dizi, sinyal durumu
-    let activePos = null; // { assetId, side: 'LONG'|'SHORT', entryPrice, peakPrice }
+    let currentRegion = "defense";
+    let selectedId = "ASELS";
+    let marketCache = {};
+    let activePos = null;
+    let usdTryRate = 36.20;
 
-    // Sekmeleri oluştur
+    function setRegion(reg, btn) {
+      currentRegion = reg;
+      document.querySelectorAll(".reg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const list = ASSETS.filter(a => a.reg === currentRegion);
+      selectedId = list[0].id;
+      renderTabs();
+      renderCompanyIntel();
+      loadTVWidgets();
+      fetchFastData(list[0]);
+    }
+
     function renderTabs() {
       const box = document.getElementById("tabsContainer");
-      box.innerHTML = ASSETS.map(a => {
+      const list = ASSETS.filter(a => a.reg === currentRegion);
+      box.innerHTML = list.map(a => {
         const st = marketCache[a.id];
-        let dotColor = "#f59e0b";
-        if (st?.signal === "LONG") dotColor = "#10b981";
+        let dotColor = "#10b981";
         if (st?.signal === "SHORT") dotColor = "#ef4444";
+        if (st?.signal === "WAIT") dotColor = "#f59e0b";
         return `
           <button class="tab ${a.id === selectedId ? 'active' : ''}" onclick="selectAsset('${a.id}')">
             <span class="tab-dot" style="background:${dotColor}"></span>
@@ -460,20 +828,38 @@ display: grid;
     function selectAsset(id) {
       selectedId = id;
       renderTabs();
-      loadTVChart();
-      updateUI();
-      fetchLiveAssetData(ASSETS.find(a => a.id === id));
+      renderCompanyIntel();
+      loadTVWidgets();
+      fetchFastData(ASSETS.find(a => a.id === id));
     }
 
-    function loadTVChart() {
+    function renderCompanyIntel() {
       const asset = ASSETS.find(a => a.id === selectedId);
+      document.getElementById("assetTitle").textContent = asset.title;
+      document.getElementById("assetSub").textContent = asset.sub;
+
+      const badge = document.getElementById("healthBadge");
+      badge.className = "health-pill";
+      if (asset.health === "ok") badge.classList.add("health-ok");
+      else if (asset.health === "warn") badge.classList.add("health-warn");
+      else badge.classList.add("health-risk");
+      badge.textContent = asset.healthLabel;
+
+      document.getElementById("debtText").textContent = asset.debt;
+      document.getElementById("payCapText").textContent = asset.payCap;
+      document.getElementById("projStage").textContent = asset.stage;
+      document.getElementById("projectText").textContent = asset.projects;
+    }
+
+    function loadTVWidgets() {
+const asset = ASSETS.find(a => a.id === selectedId);
       const wrap = document.getElementById("tvChartContainer");
       wrap.innerHTML = '<div id="tv_box" style="width:100%;height:100%;"></div>';
       if (typeof TradingView !== "undefined") {
         new TradingView.widget({
           autosize: true,
           symbol: asset.tv,
-          interval: "15",
+          interval: "1",
           timezone: "Europe/Istanbul",
           theme: "dark",
           style: "1",
@@ -484,66 +870,90 @@ display: grid;
           container_id: "tv_box"
         });
       }
+
+      const taWrap = document.getElementById("tvTaContainer");
+      taWrap.innerHTML = "";
+      const script = document.createElement("script");
+      script.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+      script.async = true;
+      script.innerHTML = JSON.stringify({
+        interval: "1m",
+        width: "100%",
+        isTransparent: true,
+        height: 340,
+        symbol: asset.tv,
+        showIntervalTabs: true,
+        displayMode: "single",
+        locale: "tr",
+        colorTheme: "dark"
+      });
+      taWrap.appendChild(script);
     }
 
-    // Canlı veri çekme (Yahoo Finance + AllOrigins proxy üzerinden son 30 mum)
-    async function fetchYahooSeries(symbol) {
-      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=15m&range=1d`;
-      const proxy = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
-      const res = await fetch(proxy);
-      const json = await res.json();
-      const result = json.chart.result[0];
-      const closes = result.indicators.quote[0].close.filter(v => v !== null);
-      const prevClose = result.meta.chartPreviousClose || closes[0];
-      return { closes, prevClose };
-    }
-
-    async function fetchLiveAssetData(asset) {
+    async function updateUsdTry() {
       try {
-document.getElementById("syncStatus").textContent = "Veri Güncelleniyor...";
+        const res = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTTRY");
+        const data = await res.json();
+        if (data && data.price) usdTryRate = parseFloat(data.price);
+      } catch (e) {}
+    }
+
+    function formatPrice(val) {
+      if (val < 1) return val.toFixed(4);
+      if (val < 10) return val.toFixed(3);
+      return val.toFixed(2);
+    }
+
+    async function fetchFastData(asset) {
+      try {
+        if (asset.isGram || asset.isSilverGram) await updateUsdTry();
         let closes = [];
         let prevClose = 0;
 
-        if (asset.isGram) {
-          // Gram Altın veya Gram Gümüş hesaplama: (Ons * USDTRY) / 31.1035
-          const [metalData, usdData] = await Promise.all([
-            fetchYahooSeries(asset.yahoo),
-            fetchYahooSeries("USDTRY=X")
-          ]);
-          const len = Math.min(metalData.closes.length, usdData.closes.length);
-          for (let i = 0; i < len; i++) {
-            const mVal = metalData.closes[metalData.closes.length - len + i];
-            const uVal = usdData.closes[usdData.closes.length - len + i];
-            closes.push((mVal * uVal) / 31.1035);
-          }
-          prevClose = (metalData.prevClose * usdData.prevClose) / 31.1035;
+        if (asset.binance) {
+          const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${asset.binance}&interval=1m&limit=25`);
+          const klines = await res.json();
+          closes = klines.map(k => {
+            const usdVal = parseFloat(k[4]);
+            return asset.isGram ? (usdVal * usdTryRate) / 31.1035 : usdVal;
+          });
+          prevClose = closes[0];
         } else {
-          const data = await fetchYahooSeries(asset.yahoo);
-          closes = data.closes;
-          prevClose = data.prevClose;
+          const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(asset.yahoo)}?interval=1m&range=1d`;
+          const res = await fetch(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`);
+          const json = await res.json();
+          const result = json.chart.result[0];
+          const rawCloses = result.indicators.quote[0].close.filter(v => v !== null);
+          closes = asset.isSilverGram
+            ? rawCloses.map(v => (v * usdTryRate) / 31.1035)
+            : rawCloses;
+          prevClose = asset.isSilverGram
+            ? (result.meta.chartPreviousClose * usdTryRate) / 31.1035
+            : result.meta.chartPreviousClose;
         }
 
         if (closes.length >= 5) {
-          analyzeSeries(asset, closes, prevClose);
+          computeSignal(asset, closes, prevClose);
         }
         const now = new Date();
-        document.getElementById("syncStatus").textContent = `Canlı • ${now.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit', second:'2-digit'})}`;
-      } catch (e) {
-        document.getElementById("syncStatus").textContent = "Grafik Canlı (Özet Bekleniyor)";
+        document.getElementById("syncStatus").textContent = `● 1D CANLI (${now.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit', second:'2-digit'})})`;
+      } catch (err) {
+        document.getElementById("livePrice").textContent = "Grafikte";
+        document.getElementById("liveChg").textContent = "Seans / Akış";
+        document.getElementById("decKicker").textContent = "BORSA SEANS DIŞI VEYA GECİKMELİ AKIŞ";
+        document.getElementById("decMain").textContent = "📊 ALTTAKİ PROJE RÖNTGENİNİ & İBREYİ İZLE";
+        document.getElementById("decReason").textContent = "İlgili borsa seans dışında olabilir; şirket proje & borç analizi aşağıda aktif, Kripto (7/24) canlıdır.";
       }
     }
 
-    // Matematiksel Giriş & Çıkış Sinyal Motoru
-    function analyzeSeries(asset, closes, prevClose) {
+    function computeSignal(asset, closes, prevClose) {
       const current = closes[closes.length - 1];
       const prev1 = closes[closes.length - 2];
       const prev2 = closes[closes.length - 3];
 
-      // Kısa (EMA5) ve Orta (EMA12) Ortalamalar
       const ema5 = closes.slice(-5).reduce((a, b) => a + b, 0) / 5;
       const ema12 = closes.slice(-12).reduce((a, b) => a + b, 0) / Math.min(12, closes.length);
 
-      // Basit RSI (14)
       let gains = 0, losses = 0;
       const slice = closes.slice(-15);
       for (let i = 1; i < slice.length; i++) {
@@ -551,61 +961,43 @@ document.getElementById("syncStatus").textContent = "Veri Güncelleniyor...";
         if (diff >= 0) gains += diff;
         else losses -= diff;
       }
-      const rs = losses === 0 ? 100 : gains / losses;
-      const rsi = Math.round(100 - (100 / (1 + rs)));
-
+      const rsi = Math.round(100 - (100 / (1 + (losses === 0 ? 100 : gains / losses))));
       const chgPct = ((current - prevClose) / prevClose) * 100;
 
-      // DÖNÜŞ VE GİRİŞ KARARI (TAM ZAMANI KONTROLÜ)
       let signal = "WAIT";
-      let kicker = "BEKLE & İZLE (HENÜZ ERKEN)";
-      let headline = "⏳ İŞLEME GİRME — YÖN NETLEŞİYOR";
-      let reason = "Fiyat ortalamalar arasında sıkışmış durumda. Kırılım geldiğinde burada yeşil/kırmızı alarm yanacak.";
-      let stopPrice = current * 0.992;
+      let kicker = "1D BEKLE & İZLE (HENÜZ ERKEN)";
+      let headline = "⏳ İŞLEME GİRME — 1D KIRILIM BEKLENİYOR";
+      let reason = "1 dakikalık mumlar kararsız bölgede. Net dönüş mumu geldiğinde alarm yanacak.";
+      let stopPrice = current * 0.997;
 
-      // Düşüşten dönüş + yukarı kırılım = TAM LONG ZAMANI
-      if (current > ema5 && ema5 >= ema12 * 0.999 && current > prev1 && rsi < 72) {
+      if (current >= ema5 && current >= prev1 && rsi < 75) {
         signal = "LONG";
-        stopPrice = Math.min(prev1, ema12) * 0.997;
-        if (prev2 < prev1 && prev1 < current && rsi <= 58) {
-          kicker = "🔥 DİPTEN DÖNÜŞ YAKALANDI!";
+        stopPrice = Math.min(prev1, ema12) * 0.9985;
+        if (prev2 < prev1 && current > prev1) {
+          kicker = "🔥 1D DİPTEN YUKARI DÖNÜŞ BAŞLADI!";
           headline = "🟢 ŞU AN LONG GİR — TAM ZAMANI";
-          reason = `Fiyat düşüşü bitirip kısa ortalamanın (${ema5.toFixed(2)}) üzerine attı ve yükseliş ivmesi başladı.`;
+          reason = `1 dakikalık grafikte düşüş bitti, yükseliş başladı. ${formatPrice(stopPrice)} altında kapanış olmadıkça yön yukarı.`;
         } else {
-          kicker = "📈 YÜKSELİŞ TRENDİ AKTİF";
+          kicker = "📈 1D YÜKSELİŞ TRENDİ AKTİF";
           headline = "🟢 LONG YÖNÜ AKTİF (ALIM BÖLGESİ)";
-          reason = `Fiyat ortalamaların üzerinde güçlü kalıyor. ${stopPrice.toFixed(2)} altında kapanış olmadıkça yön yukarı.`;
+          reason = `Anlık fiyat (${formatPrice(current)}) 1 dakikalık ortalamanın üzerinde güçlü kalıyor.`;
         }
-      }
-      // Yükselişten dönüş + aşağı kırılım = TAM SHORT ZAMANI
-      else if (current < ema5 && ema5 <= ema12 * 1.001 && current < prev1 && rsi > 28) {
+      } else if (current < ema5 && current <= prev1 && rsi > 25) {
         signal = "SHORT";
-        stopPrice = Math.max(prev1, ema12) * 1.003;
-        if (prev2 > prev1 && prev1 > current && rsi >= 42) {
-          kicker = "🔥 ZİRVEDEN DÖNÜŞ YAKALANDI!";
+        stopPrice = Math.max(prev1, ema12) * 1.0015;
+        if (prev2 > prev1 && current < prev1) {
+          kicker = "🔥 1D ZİRVEDEN AŞAĞI DÖNÜŞ BAŞLADI!";
           headline = "🔴 ŞU AN SHORT GİR — TAM ZAMANI";
-          reason = `Yükseliş tükendi, fiyat kısa ortalamanın (${ema5.toFixed(2)}) altına kırıldı ve düşüş hızlanıyor.`;
+          reason = `1 dakikalık grafikte yükseliş tükendi, düşüş başladı. ${formatPrice(stopPrice)} üzerine çıkmadıkça düşüş sürer.`;
         } else {
-          kicker = "📉 DÜŞÜŞ TRENDİ AKTİF";
+          kicker = "📉 1D DÜŞÜŞ TRENDİ AKTİF";
           headline = "🔴 SHORT YÖNÜ AKTİF (SATIŞ BÖLGESİ)";
-          reason = `Satış baskısı hakim. ${stopPrice.toFixed(2)} üzerine çıkmadıkça düşüş devam edebilir.`;
+          reason = `1 dakikalık mumlarda satış baskısı sürüyor.`;
         }
       }
 
-      marketCache[asset.id] = {
-        current,
-        chgPct,
-        rsi,
-        ema5,
-        ema12,
-        stopPrice,
-        signal,
-        kicker,
-        headline,
-        reason
-      };
+      marketCache[asset.id] = { current, chgPct, rsi, ema5, stopPrice, signal, kicker, headline, reason };
 
-      // Eğer kullanıcının aktif bir pozisyonu varsa ÇIKIŞ (SAT) kontrolü yap
       if (activePos && activePos.assetId === asset.id) {
         checkExitCondition(current, ema5, prev1);
       }
@@ -614,29 +1006,23 @@ document.getElementById("syncStatus").textContent = "Veri Güncelleniyor...";
       if (asset.id === selectedId) updateUI();
     }
 
-    // KULLANICI İŞLEME GİRDİYSE: TAM DÜŞMEYE/YÜKSELMEYE BAŞLADIĞINDA "SAT" UYARISI
     function checkExitCondition(current, ema5, prev1) {
       if (!activePos) return;
-
       if (activePos.side === "LONG") {
         if (current > activePos.peakPrice) activePos.peakPrice = current;
-        const dropFromPeak = ((activePos.peakPrice - current) / activePos.peakPrice) * 100;
-
-        // Zirveden %0.35 geri döndüyse veya kısa ortalamayı aşağı kırdıysa HEMEN SAT!
-        if (dropFromPeak >= 0.35 || (current < ema5 && current < prev1)) {
+        const dropPct = ((activePos.peakPrice - current) / activePos.peakPrice) * 100;
+        if (dropPct >= 0.12 || (current < ema5 && current < prev1)) {
           activePos.exitAlert = true;
-          activePos.exitMsg = `🚨 YÜKSELİŞ BİTTİ, DÜŞÜŞ BAŞLADI — HEMEN SAT / POZİSYONU KAPAT! (Zirve: ${activePos.peakPrice.toFixed(2)})`;
+          activePos.exitMsg = `🚨 1D YÜKSELİŞ BİTTİ, DÜŞÜŞ BAŞLADI — HEMEN SAT / KAPAT! (Zirve: ${formatPrice(activePos.peakPrice)})`;
         } else {
           activePos.exitAlert = false;
         }
-      } else if (activePos.side === "SHORT") {
+      } else {
         if (current < activePos.peakPrice) activePos.peakPrice = current;
-        const bounceFromLow = ((current - activePos.peakPrice) / activePos.peakPrice) * 100;
-
-        // Dipten %0.35 yukarı döndüyse veya kısa ortalamayı yukarı kırdıysa HEMEN KAPAT!
-        if (bounceFromLow >= 0.35 || (current > ema5 && current > prev1)) {
+        const risePct = ((current - activePos.peakPrice) / activePos.peakPrice) * 100;
+        if (risePct >= 0.12 || (current > ema5 && current > prev1)) {
           activePos.exitAlert = true;
-          activePos.exitMsg = `🚨 DÜŞÜŞ BİTTİ, YÜKSELİŞ BAŞLADI — HEMEN SHORT KAPAT / SAT! (Dip: ${activePos.peakPrice.toFixed(2)})`;
+          activePos.exitMsg = `🚨 1D DÜŞÜŞ BİTTİ, YÜKSELİŞ BAŞLADI — HEMEN SHORT KAPAT! (Dip: ${formatPrice(activePos.peakPrice)})`;
         } else {
           activePos.exitAlert = false;
         }
@@ -646,13 +1032,7 @@ document.getElementById("syncStatus").textContent = "Veri Güncelleniyor...";
     function enterPosition(side) {
       const st = marketCache[selectedId];
       if (!st) return;
-      activePos = {
-        assetId: selectedId,
-        side: side,
-        entryPrice: st.current,
-        peakPrice: st.current,
-        exitAlert: false
-      };
+      activePos = { assetId: selectedId, side, entryPrice: st.current, peakPrice: st.current, exitAlert: false };
       updateUI();
     }
 
@@ -664,36 +1044,26 @@ document.getElementById("syncStatus").textContent = "Veri Güncelleniyor...";
     function updateUI() {
       const asset = ASSETS.find(a => a.id === selectedId);
       const st = marketCache[selectedId];
+      if (!st) return;
 
-      document.getElementById("assetTitle").textContent = asset.title;
+      document.getElementById("livePrice").textContent = `${formatPrice(st.current)} ${asset.unit}`;
+      const chgEl = document.getElementById("liveChg");
+      chgEl.textContent = `${st.chgPct >= 0 ? '+' : ''}${st.chgPct.toFixed(2)}%`;
+      chgEl.style.color = st.chgPct >= 0 ? "var(--green)" : "var(--red)";
+
+      document.getElementById("mRsi").textContent = `${st.rsi}`;
+      document.getElementById("mMom").textContent = st.signal === "LONG" ? "▲ YUKARI" : st.signal === "SHORT" ? "▼ AŞAĞI" : "◆ YATAY";
+      document.getElementById("mMom").style.color = st.signal === "LONG" ? "var(--green)" : st.signal === "SHORT" ? "var(--red)" : "var(--amber)";
+      document.getElementById("mStop").textContent = `${formatPrice(st.stopPrice)} ${asset.unit}`;
 
       const banner = document.getElementById("decisionBanner");
       const kicker = document.getElementById("decKicker");
       const main = document.getElementById("decMain");
       const reason = document.getElementById("decReason");
 
-      if (!st) {
-        banner.className = "decision-banner dec-wait";
-        kicker.textContent = "CANLI FİYAT BEKLENİYOR";
-        main.textContent = "⏳ VERİ ÇEKİLİYOR...";
-        reason.textContent = "Birkaç saniye içinde anlık giriş/çıkış sinyali hesaplanacak.";
-        return;
-      }
-
-      document.getElementById("livePrice").textContent = `${st.current.toFixed(2)} ${asset.unit}`;
-      const chgEl = document.getElementById("liveChg");
-      chgEl.textContent = `${st.chgPct >= 0 ? '+' : ''}${st.chgPct.toFixed(2)}%`;
-      chgEl.style.color = st.chgPct >= 0 ? "var(--green)" : "var(--red)";
-
-      document.getElementById("mRsi").textContent = `${st.rsi} ${st.rsi > 70 ? '(Aşırı Alım)' : st.rsi < 30 ? '(Aşırı Satım)' : '(Normal)'}`;
-      document.getElementById("mMom").textContent = st.signal === "LONG" ? "▲ YUKARI" : st.signal === "SHORT" ? "▼ AŞAĞI" : "◆ YATAY";
-      document.getElementById("mMom").style.color = st.signal === "LONG" ? "var(--green)" : st.signal === "SHORT" ? "var(--red)" : "var(--amber)";
-      document.getElementById("mStop").textContent = `${st.stopPrice.toFixed(2)} ${asset.unit}`;
-
-      // Öncelik 1: Kullanıcının açık pozisyonu varsa ve dönüş başladıysa SAT uyarısı bas!
       if (activePos && activePos.assetId === selectedId && activePos.exitAlert) {
         banner.className = "decision-banner dec-exit";
-        kicker.textContent = "⚠️ ACİL ÇIKIŞ SİNYALİ";
+        kicker.textContent = "⚠️ ACİL 1D ÇIKIŞ UYARISI";
         main.textContent = "🚨 HEMEN SAT / POZİSYONU KAPAT!";
         reason.textContent = activePos.exitMsg;
       } else {
@@ -703,56 +1073,30 @@ document.getElementById("syncStatus").textContent = "Veri Güncelleniyor...";
         reason.textContent = st.reason;
       }
 
-      // Pozisyon kutusu görünümü
       const posBtns = document.getElementById("posBtns");
       const posStatus = document.getElementById("posStatus");
       if (activePos && activePos.assetId === selectedId) {
         posBtns.style.display = "none";
         posStatus.style.display = "flex";
-        const pnlPct = activePos.side === "LONG"
+        const pnl = activePos.side === "LONG"
           ? ((st.current - activePos.entryPrice) / activePos.entryPrice) * 100
           : ((activePos.entryPrice - st.current) / activePos.entryPrice) * 100;
         document.getElementById("posInfo").innerHTML =
-          `<strong>${activePos.side}</strong> @ ${activePos.entryPrice.toFixed(2)} | Kâr/Zarar: <strong style="color:${pnlPct >= 0 ? '#10b981' : '#ef4444'}">${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(2)}%</strong>`;
+          `<strong>${activePos.side}</strong> @ ${formatPrice(activePos.entryPrice)} | <strong style="color:${pnl >= 0 ? '#10b981' : '#ef4444'}">${pnl >= 0 ? '+' : ''}${pnl.toFixed(2)}%</strong>`;
       } else {
         posBtns.style.display = "grid";
         posStatus.style.display = "none";
       }
-
-      // 6 Ajan Canlı Yorumları
-const isUp = st.signal === "LONG";
-      const isDown = st.signal === "SHORT";
-      const tagCls = isUp ? "tag-up" : isDown ? "tag-down" : "tag-flat";
-
-      const agents = [
-        { name: "1. Trend Ajanı", tag: isUp ? "YÜKSELİŞ" : isDown ? "DÜŞÜŞ" : "YATAY", desc: `Fiyat (${st.current.toFixed(2)}) 5 periyotluk ortalamanın (${st.ema5.toFixed(2)}) ${st.current > st.ema5 ? 'üzerinde' : 'altında'}.` },
-        { name: "2. Dönüş Yakalayıcı", tag: st.signal === "WAIT" ? "BEKLİYOR" : "KIRILIM VAR", desc: isUp ? "Düşüş bitti, alıcılar kontrolü devraldı." : isDown ? "Yükseliş tükendi, satıcılar baskın." : "Net dönüş mumu henüz oluşmadı." },
-        { name: "3. Momentum (RSI)", tag: `RSI: ${st.rsi}`, desc: st.rsi > 68 ? "Aşırı şişkinlik var, zirve dönüşü yakın olabilir." : st.rsi < 32 ? "Aşırı satılmış bölge, tepki yükselişi gelebilir." : "Momentum sağlıklı aralıkta ilerliyor." },
-        { name: "4. Karar Sentezi", tag: isUp ? "LONG GİR" : isDown ? "SHORT GİR" : "BEKLE", desc: isUp ? "Giriş şartları sağlandı, yukarı yönlü işlem aktif." : isDown ? "Düşüş yönlü işlem şartları aktif." : "Yön netleşmeden işlem açma." },
-        { name: "5. Çıkış Bekçisi", tag: activePos ? "TAKİPTE" : "HAZIR", desc: "İşleme girdim butonuna bastığında zirve/dip dönüşünde anında SAT uyarısı verir." },
-        { name: "6. Risk Kalkanı", tag: `STOP: ${st.stopPrice.toFixed(2)}`, desc: `Ters hareket halinde ${st.stopPrice.toFixed(2)} seviyesi zarar kes noktasıdır.` }
-      ];
-
-      document.getElementById("agentsGrid").innerHTML = agents.map(ag => `
-        <div class="agent-card">
-          <div class="agent-head">
-            <span class="agent-name">${ag.name}</span>
-            <span class="agent-tag ${tagCls}">${ag.tag}</span>
-          </div>
-          <div class="agent-desc">${ag.desc}</div>
-        </div>
-      `).join("");
     }
 
-    // Başlat ve her 15 saniyede bir canlı yenile
     renderTabs();
-    loadTVChart();
-    fetchLiveAssetData(ASSETS[0]);
+    renderCompanyIntel();
+    loadTVWidgets();
+    fetchFastData(ASSETS[0]);
 
     setInterval(() => {
-      const currentAsset = ASSETS.find(a => a.id === selectedId);
-      fetchLiveAssetData(currentAsset);
-    }, 15000);
+      fetchFastData(ASSETS.find(a => a.id === selectedId));
+    }, 5000);
   </script>
 </body>
 </html>
