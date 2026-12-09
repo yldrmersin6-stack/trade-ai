@@ -3,53 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>6-Ajan BIST/VİOP Karar Paneli</title>
+  <title>6-Ajan Canlı Piyasa & Trend Paneli</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131a2a;
-      --card-2: #1a2338;
-      --border: #26324d;
-      --text: #f1f5f9;
+      --bg: #0b1120;
+      --card: #111827;
+      --card-soft: #1e293b;
+      --border: #263244;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --long: #10b981;
-      --long-bg: rgba(16, 185, 129, 0.14);
-      --short: #ef4444;
-      --short-bg: rgba(239, 68, 68, 0.14);
-      --accent: #3b82f6;
-      --warn: #f59e0b;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --blue: #2563eb;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      max-width: 480px;
+      padding: 12px 12px 24px;
+      max-width: 680px;
       margin: 0 auto;
     }
 
     /* Üst Bar */
-    header {
-      padding: 12px 14px;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
+    .topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-shrink: 0;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--long); box-shadow: 0 0 8px var(--long); }
-    .header-actions { display: flex; gap: 6px; }
-    .icon-btn {
-      background: var(--card-2);
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    .btn-mini {
+      background: var(--card-soft);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 6px 10px;
@@ -58,438 +80,792 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .icon-btn:active { opacity: 0.7; }
 
-    /* Hisse Seçici Şerit */
-    .ticker-bar {
+    /* Kategori Filtreleri */
+    .cat-row {
       display: flex;
       gap: 6px;
-      padding: 8px 14px;
-      overflow-x: auto;
-      background: #0e1422;
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-      scrollbar-width: none;
+      margin-bottom: 8px;
     }
-    .ticker-bar::-webkit-scrollbar { display: none; }
-    .ticker-chip {
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
+
+    .cat-btn {
+      flex: 1;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
-      white-space: nowrap;
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .cat-btn.active {
+      background: var(--card-soft);
+      color: var(--text);
+      border-color: #3b82f6;
+    }
+
+    /* Varlık Sekmeleri */
+    .tabs {
+      display: flex;
+      gap: 7px;
+overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
       display: flex;
       align-items: center;
-      gap: 5px;
-    }
-    .ticker-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .badge-mini { font-size: 10px; padding: 1px 5px; border-radius: 4px; }
-    .b-short { background: var(--short-bg); color: var(--short); }
-    .b-long { background: var(--long-bg); color: var(--long); }
-
-    /* Ana Kompakt Alan */
-    main {
-      flex: 1;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      overflow-y: auto;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
     }
 
-    /* Karar Özeti Kartı */
-    .decision-card {
+    .tab.active {
+      background: var(--blue);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .tab-pill {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    .pill-up { background: #064e3b; color: #6ee7b7; }
+    .pill-down { background: #7f1d1d; color: #fca5a5; }
+    .pill-flat { background: #78350f; color: #fcd34d; }
+
+    /* Ana Özet Kartı */
+    .hero-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
+      margin-bottom: 10px;
     }
-    .dec-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .symbol-title { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
-    .symbol-sub { font-size: 11px; color: var(--muted); }
-    .dir-pill {
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.5px;
-    }
-    .dir-short { background: var(--short-bg); color: var(--short); border: 1px solid var(--short); }
-    .dir-long { background: var(--long-bg); color: var(--long); border: 1px solid var(--long); }
 
-    /* Fiyat Grid (Giriş - Stop - Hedef) */
-    .levels-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .lvl-box {
-    background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-    }
-    .lvl-label { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
-    .lvl-val { font-size: 14px; font-weight: 800; }
-    .c-entry { color: #fff; }
-    .c-stop { color: var(--short); }
-    .c-tp { color: var(--long); }
-
-    .meta-row {
+    .hero-top {
       display: flex;
       justify-content: space-between;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .asset-name {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .asset-sub {
       font-size: 11px;
       color: var(--muted);
+      margin-top: 2px;
     }
-    .meta-row strong { color: var(--text); }
 
-    /* 6 Ajan Kompakt Izgara */
-    .agents-section-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .trend-badge {
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .trend-up { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.35); }
+    .trend-down { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
+    .trend-flat { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+
+    /* Canlı Grafik Alanı */
+    .chart-wrap {
+      width: 100%;
+      height: 270px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    /* Seviyeler Grid */
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .lvl-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .lvl-label {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .lvl-val {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-strip strong { color: var(--text); }
+
+    /* 6 Ajan Bölümü */
+    .sec-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      margin: 10px 2px 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
     .agents-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .agent-item {
+
+    .agent-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      cursor: pointer;
+      border-radius: 11px;
+      padding: 9px;
     }
-    .agent-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
-    .agent-name { font-size: 11px; font-weight: 700; color: var(--text); }
-    .agent-status { font-size: 10px; font-weight: 700; }
-    .st-ok { color: var(--long); }
-    .st-sell { color: var(--short); }
-    .agent-desc { font-size: 11px; color: var(--muted); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-    /* Alt Aksiyon Butonları */
-    .action-bar {
-      padding: 10px 14px 16px;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 8px;
-      flex-shrink: 0;
+    .agent-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 5px;
     }
-    .btn {
-      border: none;
-      border-radius: 10px;
+
+    .agent-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .agent-tag {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .tag-up { background: var(--green-bg); color: var(--green); }
+    .tag-down { background: var(--red-bg); color: var(--red); }
+    .tag-flat { background: var(--amber-bg); color: var(--amber); }
+
+    .agent-desc {
+      font-size: 11px;
+      line-height: 1.38;
+      color: #cbd5e1;
+    }
+
+    /* Alt Aksiyon Çubuğu */
+    .bottom-bar {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-copy {
+      flex: 1;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
       padding: 12px;
+      border-radius: 11px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
-    .btn-copy { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-exec-short { background: var(--short); color: #fff; }
-    .btn-exec-long { background: var(--long); color: #052e16; }
 
-    /* Modal (Ayarlar / API Webhook) */
-    .modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    .btn-action {
+      flex: 1.5;
+      border: none;
+      color: #fff;
+      padding: 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .modal.open { display: flex; }
-    .modal-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; width: 100%; max-width: 400px;
-    }
-    .modal-box h3 { font-size: 15px; margin-bottom: 10px; }
-    .modal-box input {
-      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 12px; margin-bottom: 10px;
-    }
+
+    .bg-green { background: #059669; }
+    .bg-red { background: #dc2626; }
+    .bg-amber { background: #d97706; }
+
     .toast {
-    position: fixed; top: 60px; left: 50%; transform: translateX(-50%);
-      background: #1e293b; color: #fff; border: 1px solid var(--accent);
-      padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 60;
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid #3b82f6;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 99;
     }
+
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand"><span class="dot"></span> 6-AJAN ALGO PANEL</div>
-    <div class="header-actions">
-      <button class="icon-btn" onclick="refreshData()">↻ Yenile</button>
-      <button class="icon-btn" onclick="toggleModal(true)">⚙ API</button>
+  <div class="topbar">
+    <div class="brand">
+<span class="live-dot"></span>
+      <span>6-AJAN CANLI TREND RADARI</span>
     </div>
-  </header>
+    <button class="btn-mini" onclick="refreshChart()">↻ Grafiği Yenile</button>
+  </div>
 
-  <div class="ticker-bar" id="tickerBar"></div>
+  <!-- Kategori Seçimi -->
+  <div class="cat-row">
+    <button class="cat-btn active" onclick="setCategory('all', this)">Tümü (11)</button>
+    <button class="cat-btn" onclick="setCategory('metal', this)">Altın & Gümüş</button>
+    <button class="cat-btn" onclick="setCategory('bist', this)">BIST & Endeks</button>
+  </div>
 
-  <main>
-    <!-- Ana Karar Kartı -->
-    <section class="decision-card">
-      <div class="dec-top">
-        <div>
-          <div class="symbol-title" id="symName">THYAO</div>
-          <div class="symbol-sub" id="symMarket">VİOP Pay Vadeli • Güven: %89</div>
-        </div>
-        <div class="dir-pill dir-short" id="dirPill">SHORT (SAT)</div>
+  <!-- Varlık Sekmeleri -->
+  <div class="tabs" id="tabsContainer"></div>
+
+  <!-- Ana Kart ve Canlı Grafik -->
+  <div class="hero-card">
+    <div class="hero-top">
+      <div>
+        <div class="asset-name" id="assetTitle">GRAM ALTIN (TL)</div>
+        <div class="asset-sub" id="assetSub">Spot Altın / TL • Canlı Grafik & Trend</div>
       </div>
+      <div class="trend-badge trend-up" id="trendBadge">▲ YÜKSELİŞ TRENDİ</div>
+    </div>
 
-      <div class="levels-grid">
-        <div class="lvl-box">
-          <div class="lvl-label">Giriş Bölgesi</div>
-          <div class="lvl-val c-entry" id="valEntry">312,40</div>
-        </div>
-        <div class="lvl-box">
-          <div class="lvl-label">Stop-Loss</div>
-          <div class="lvl-val c-stop" id="valStop">317,80</div>
-        </div>
-        <div class="lvl-box">
-          <div class="lvl-label">Take-Profit</div>
-          <div class="lvl-val c-tp" id="valTp">300,50</div>
-        </div>
+    <!-- TradingView Canlı Grafik -->
+    <div class="chart-wrap" id="tvChartContainer"></div>
+
+    <!-- Destek / Direnç / Hedef -->
+    <div class="levels">
+      <div class="lvl-box">
+        <div class="lvl-label">DESTEK / ALIM BÖLGESİ</div>
+        <div class="lvl-val" id="lvlSupport" style="color:#60a5fa;">Grafikten İzle</div>
       </div>
-
-      <div class="meta-row">
-        <span>Ödül/Risk: <strong id="valRR">1 : 2.2</strong></span>
-        <span>Önerilen Lot: <strong id="valLot">12 Kontrat</strong></span>
-        <span>Risk: <strong>%1.5</strong></span>
+      <div class="lvl-box">
+        <div class="lvl-label">RİSK / STOP BÖLGESİ</div>
+        <div class="lvl-val" id="lvlStop" style="color:var(--red);">Alt Destek Kırılımı</div>
       </div>
-    </section>
-
-    <!-- 6 Ajan Çıktıları -->
-    <div class="agents-section-title">6 Ajan Konsensüs Raporu</div>
-    <section class="agents-grid" id="agentsGrid"></section>
-  </main>
-
-  <footer class="action-bar">
-    <button class="btn btn-copy" onclick="copyPlan()">📋 Kopyala</button>
-    <button class="btn btn-exec-short" id="execBtn" onclick="executeOrder()">⚡ VİOP SHORT EMİR VER</button>
-  </footer>
-
-  <!-- Webhook Ayar Modalı -->
-  <div class="modal" id="apiModal">
-    <div class="modal-box">
-      <h3>n8n / Aracı Kurum Webhook Ayarı</h3>
-      <p style="font-size:11px; color:var(--muted); margin-bottom:8px;">
-        n8n otomasyonundan gelen canlı JSON adresini ve emir tetikleme URL'sini aşağıya girin. Boş bırakılırsa demo verisi çalışır.
-      </p>
-      <input type="url" id="feedUrlInput" placeholder="Veri Kaynağı JSON URL (n8n GET)" />
-      <input type="url" id="orderUrlInput" placeholder="Emir Gönderim Webhook URL (n8n POST)" />
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="icon-btn" onclick="toggleModal(false)">Kapat</button>
-        <button class="icon-btn" style="background:var(--accent); border-color:var(--accent);" onclick="saveSettings()">Kaydet</button>
+      <div class="lvl-box">
+        <div class="lvl-label">HEDEF / DİRENÇ</div>
+        <div class="lvl-val" id="lvlTarget" style="color:var(--green);">Üst Kanal Bandı</div>
       </div>
+    </div>
+
+    <div class="meta-strip">
+      <span>Zaman Dilimi: <strong id="metaTf">1 Saatlik (1S)</strong></span>
+      <span>Trend Gücü: <strong id="metaConf">%86 Güçlü</strong></span>
+      <span>Strateji: <strong id="metaStrat">Geri Çekilmede Alım</strong></span>
     </div>
   </div>
 
-  <div class="toast" id="toast">Bildirim</div>
+  <!-- 6 Ajan Konsensüs Kartları -->
+  <div class="sec-title">
+    <span>6 AJAN KONSENSÜS RAPORU</span>
+    <span id="agentSummaryTag" style="color:var(--green);">5/6 YÜKSELİŞ ONAYLI</span>
+  </div>
 
+  <div class="agents-grid" id="agentsGrid"></div>
+
+  <!-- Alt Butonlar -->
+  <div class="bottom-bar">
+    <button class="btn-copy" onclick="copyReport()">📋 Özeti Kopyala</button>
+    <button class="btn-action bg-green" id="actionBtn" onclick="openFullChart()">📈 Tam Ekran Grafik Aç</button>
+  </div>
+
+  <div class="toast" id="toast">Analiz özeti panoya kopyalandı!</div>
+
+  <script src="https://s3.tradingview.com/tv.js"></script>
   <script>
-    // Örnek 6 Ajan Analiz Verileri (n8n bağlandığında otomatik güncellenir)
-    let signals = [
+    const ASSETS = [
       {
-        symbol: "THYAO",
-        market: "VİOP Pay Vadeli",
-        direction: "SHORT",
-        confidence: 89,
-        entry: "312,40",
-        stop: "317,80",
-        tp: "300,50",
-        rr: "1 : 2.2",
-        lot: "12 Kontrat",
+        id: "GAUTRY",
+        cat: "metal",
+        short: "GRAM ALTIN",
+        pill: "YÜKSELİŞ",
+        dir: "up",
+        title: "GRAM ALTIN (GAUTRY)",
+        sub: "Anlık Gram Altın / TL • Ons + Dolar/TL Çarpanı",
+        tvSymbol: "FX_IDC:XAUTRYG",
+        interval: "60",
+        support: "Kanal Alt Bandı",
+        stop: "20G Ort. Altı",
+        target: "Zirve Direnci",
+        tf: "1 Saatlik (1S)",
+        conf: "%88 Güçlü",
+        strat: "Trend Takip / Alım",
+        consensus: "5/6 YÜKSELİŞ ONAYLI",
         agents: [
-          { name: "1. Makro Rejim", status: "SHORT UYGUN", type: "sell", desc: "BIST 100 50G ortalama altında, endekste net para çıkışı var." },
-          { name: "2. Temel & Haber", status: "ZAYIF (8/10)", type: "sell", desc: "Yakıt maliyet artışı ve yolcu doluluk marjında daralma beklentisi." },
-          { name: "3. Teknik Yapı", status: "DİRENÇ REDDİ", type: "sell", desc: "4S grafikte RSI (74) negatif uyumsuzluk + 315 TL direnç reddi." },
-          { name: "4. Likidite & AKD", status: "DERİN / SATICI", type: "sell", desc: "VİOP açık pozisyon artıyor, ilk 5 kurumda %66 net satıcı." },
-          { name: "5. Sentez Kararı", status: "4/4 ONAYLI", type: "sell", desc: "Tüm katmanlar düşüş yönünde hizalandı. Kısa pozisyon aktif." },
-          { name: "6. Risk Motoru", status: "R:R 1:2.2 OK", type: "ok", desc: "ATR bazlı stop 317,80. Kasa riski %1.5 ile sınırlandırıldı." }
+          { name: "1. Makro Rejim", tag: "POZİTİF", type: "up", desc: "Küresel faiz indirimi beklentisi ve kur desteği gram altını yukarı itiyor." },
+          { name: "2. Temel & Haber", tag: "GÜÇLÜ", type: "up", desc: "Merkez bankalarının fiziki altın talebi düşüşleri sınırlı tutuyor." },
+          { name: "3. Teknik Yapı", tag: "TREND YUKARI", type: "up", desc: "Fiyat 20 ve 50 saatlik ortalamaların üzerinde yükselen kanalda ilerliyor." },
+          { name: "4. Likidite & Hacim", tag: "ALICILI", type: "up", desc: "Geri çekilmelerde fiziki ve dijital tarafta hızlı alım tepkisi geliyor." },
+          { name: "5. Sentez Kararı", tag: "5/6 ONAYLI", type: "up", desc: "Ana yön yukarı; sert düşüş olmadıkça yükseliş trendi korunuyor." },
+          { name: "6. Risk Motoru", tag: "DENGELİ", type: "up", desc: "Kademeli alım uygun; tek seferde tüm nakitle giriş önerilmez." }
         ]
       },
       {
-        symbol: "AKBNK",
-        market: "VİOP Pay Vadeli",
-        direction: "LONG",
-        confidence: 84,
-        entry: "64,15",
-        stop: "62,40",
-        tp: "68,20",
-        rr: "1 : 2.3",
-        lot: "45 Kontrat",
+        id: "XAUUSD",
+        cat: "metal",
+        short: "ONS ALTIN",
+        pill: "YÜKSELİŞ",
+        dir: "up",
+        title: "ONS ALTIN (XAU/USD)",
+        sub: "Uluslararası Spot Ons Altın • Dolar Bazlı",
+        tvSymbol: "OANDA:XAUUSD",
+        interval: "60",
+        support: "4S Pivot Desteği",
+        stop: "Son Dip Altı",
+        target: "Psikolojik Direnç",
+        tf: "1 Saatlik (1S)",
+        conf: "%84 Güçlü",
+        strat: "Destekten Tepki",
+        consensus: "5/6 YÜKSELİŞ ONAYLI",
         agents: [
-          { name: "1. Makro Rejim", status: "BANKACILIK POZİTİF", type: "ok", desc: "XBANK endeksi ana trend desteğinden güçlü tepki verdi." },
-          { name: "2. Temel & Haber", status: "GÜÇLÜ (8/10)", type: "ok", desc: "Net faiz marjında toparlanma ve yabancı rapor tavsiyesi." },
-          { name: "3. Teknik Yapı", status: "KIRILIM ONAYI", type: "ok", desc: "63,80 düşen kanal hacimli kırıldı, 20G ortalama üzerinde." },
-          { name: "4. Likidite & AKD", status: "ALICI AĞIRLIKLI", type: "ok", desc: "BofA ve kurumsal alıcılar ilk 3 sırada %71 paya sahip." },
-          { name: "5. Sentez Kararı", status: "4/4 ONAYLI", type: "ok", desc: "Çelişki yok. Yükseliş yönlü (Long) kurulum onaylandı." },
-          { name: "6. Risk Motoru", status: "R:R 1:2.3 OK", type: "ok", desc: "Destek altı 62,40 kesin stop. 45 kontrat ile işleme uygun." }
+          { name: "1. Makro Rejim", tag: "DESTEKLİ", type: "up", desc: "ABD tahvil faizlerindeki gevşeme ons altın lehine alan açıyor." },
+          { name: "2. Temel & Haber", tag: "GÜVENLİ LİMAN", type: "up", desc: "Jeopolitik riskler güvenli liman talebini canlı tutuyor." },
+          { name: "3. Teknik Yapı", tag: "YÜKSELEN DİP", type: "up", desc: "Grafikte her düzeltme bir önceki dibin üzerinde karşılanıyor." },
+          { name: "4. Likidite & Hacim", tag: "KURUMSAL ALIM", type: "up", desc: "Vadeli piyasalarda uzun (Long) pozisyon ağırlığı korunuyor." },
+          { name: "5. Sentez Kararı", tag: "YÖN YUKARI", type: "up", desc: "Direnç kırılımlarında momentum hızlanma potansiyeli taşıyor." },
+          { name: "6. Risk Motoru", tag: "VOLATİL", type: "flat", desc: "ABD veri saatlerinde (15:30 / 16:30) ani iğnelere dikkat edilmeli." }
         ]
       },
       {
-        symbol: "EREGL",
-        market: "VİOP Pay Vadeli",
-        direction: "SHORT",
-        confidence: 81,
-        entry: "51,80",
-        stop: "53,10",
-        tp: "48,90",
-        rr: "1 : 2.2",
-        lot: "50 Kontrat",
+        id: "XAGTRY",
+        cat: "metal",
+        short: "GRAM GÜMÜŞ",
+        pill: "YÜKSELİŞ",
+        dir: "up",
+        title: "GRAM GÜMÜŞ (XAGTRYG)",
+        sub: "Anlık Gram Gümüş / TL • Yüksek Oynaklık",
+        tvSymbol: "FX_IDC:XAGTRYG",
+        interval: "60",
+        support: "Yükselen Trend Çizgisi",
+        stop: "50S Ort. Altı",
+        target: "Üst Direnç",
+        tf: "1 Saatlik (1S)",
+        conf: "%81 Orta-Güçlü",
+        strat: "Kademeli Birikim",
+        consensus: "4/6 YÜKSELİŞ ONAYLI",
         agents: [
-          { name: "1. Makro Rejim", status: "EMTİA BASKILI", type: "sell", desc: "Küresel HRC çelik fiyatları zayıf, sanayi endeksi satıcılı." },
-          { name: "2. Temel & Haber", status: "ZAYIF (7/10)", type: "sell", desc: "İthalat baskısı ve düşük FAVÖK marjı beklentisi sürüyor." },
-          { name: "3. Teknik Yapı", status: "DESTEK KIRILIMI", type: "sell", desc: "52,00 yatay desteği hacimli kırıldı, pullback satış fırsatı." },
-          { name: "4. Likidite & AKD", status: "VİOP DERİN", type: "sell", desc: "Yeterli derinlik mevcut, takasta ilk 5 kurum net satıcı." },
-          { name: "5. Sentez Kararı", status: "4/4 ONAYLI", type: "sell", desc: "Kırılım sonrası satış baskısı teyit edildi." },
-          { name: "6. Risk Motoru", status: "R:R 1:2.2 OK", type: "ok", desc: "53,10 üzeri kapanışta stop. Hedef 48,90 ana destek." }
+          { name: "1. Makro Rejim", tag: "ALTIN TAKİBİ", type: "up", desc: "Altındaki yükseliş ivmesi gümüşe yüksek betalı hareket olarak yansıyor." },
+          { name: "2. Temel & Haber", tag: "SANAYİ TALEBİ", type: "up", desc: "Güneş enerjisi ve elektronik sektörü talebi arz açığını büyütüyor." },
+          { name: "3. Teknik Yapı", tag: "HIZLI HAREKET", type: "up", desc: "Altına kıyasla daha sert geri çekilip daha hızlı tepki veriyor." },
+          { name: "4. Likidite & Hacim", tag: "DALGALI", type: "flat", desc: "Kısa vadeli kar satışları nedeniyle gün içi makas açılabiliyor." },
+          { name: "5. Sentez Kararı", tag: "POZİTİF", type: "up", desc: "Orta vadeli trend yukarı; düzeltmeler birikim fırsatı sunuyor." },
+          { name: "6. Risk Motoru", tag: "YÜKSEK RİSK", type: "flat", desc: "Gümüş altından 2 kat hızlı hareket eder; stop mesafesi geniş tutulmalı." }
+        ]
+      },
+      {
+        id: "XAGUSD",
+        cat: "metal",
+        short: "ONS GÜMÜŞ",
+        pill: "YATAY/YUKARI",
+        dir: "flat",
+        title: "ONS GÜMÜŞ (XAG/USD)",
+        sub: "Uluslararası Spot Ons Gümüş • Altın/Gümüş Rasyosu",
+        tvSymbol: "OANDA:XAGUSD",
+        interval: "60",
+        support: "Yatay Taban",
+        stop: "Taban Altı",
+        target: "Kırılım Noktası",
+        tf: "1 Saatlik (1S)",
+        conf: "%72 Dengeli",
+        strat: "Kırılım Bekle",
+        consensus: "3/6 NÖTR - POZİTİF",
+        agents: [
+          { name: "1. Makro Rejim", tag: "NÖTR", type: "flat", desc: "Dolar endeksindeki (DXY) yatay seyir ons gümüşü sıkıştırıyor." },
+          { name: "2. Temel & Haber", tag: "DESTEKLİ", type: "up", desc: "Küresel imalat verileri gümüşün endüstriyel tarafını destekliyor." },
+          { name: "3. Teknik Yapı", tag: "SIKIŞMA", type: "flat", desc: "Fiyat üçgen formasyonu içinde; kırılım yönü sert hareket başlatır." },
+          { name: "4. Likidite & Hacim", tag: "BEKLEMEDE", type: "flat", desc: "Direnç üzerinde hacimli kapanış gelmeden agresif alım riskli." },
+          { name: "5. Sentez Kararı", tag: "İZLE", type: "flat", desc: "Üst bant kırılırsa yükseliş hızlanır, aksi halde yatay bant sürer." },
+          { name: "6. Risk Motoru", tag: "DÜŞÜK LOT", type: "flat", desc: "Sıkışma kırılana kadar pozisyon boyutu düşük tutulmalı." }
+        ]
+      },
+      {
+        id: "XU100",
+        cat: "bist",
+        short: "BIST 100",
+        pill: "DÜŞÜŞ",
+        dir: "down",
+        title: "BIST 100 ENDEKSİ (XU100)",
+        sub: "Borsa İstanbul Ana Endeks • Piyasa Yön Göstergesi",
+        tvSymbol: "BIST:XU100",
+        interval: "60",
+        support: "Ana Yatay Destek",
+        stop: "Destek Kırılımı",
+        target: "50G Hareketli Ort.",
+        tf: "1 Saatlik (1S)",
+        conf: "%83 Baskılı",
+        strat: "Temkinli / Seçici",
+        consensus: "4/6 DÜŞÜŞ BASKISI",
+        agents: [
+          { name: "1. Makro Rejim", tag: "SIKI PARA", type: "down", desc: "Yüksek mevduat faizi hisse senedi piyasasına yeni para girişini sınırlıyor." },
+          { name: "2. Temel & Haber", tag: "ZAYIF", type: "down", desc: "Bilanço dönemleri sonrası şirket karlılıklarında yavaşlama izleniyor." },
+          { name: "3. Teknik Yapı", tag: "ORTALAMA ALTI", type: "down", desc: "Endeks 50 günlük hareketli ortalamanın altında satıcılı seyrediyor." },
+          { name: "4. Likidite & Hacim", tag: "HACİM DÜŞÜK", type: "down", desc: "Yükseliş denemelerinde işlem hacmi zayıf kalıyor." },
+          { name: "5. Sentez Kararı", tag: "SAVUNMADA KAL", type: "down", desc: "Genele yayılan ralli yok; sadece hisse bazlı hareketler öne çıkıyor." },
+          { name: "6. Risk Motoru", tag: "NAKİT AĞIRLIK", type: "down", desc: "Endeks direnç aşmadıkça agresif alımlardan kaçınılmalı." }
+        ]
+      },
+      {
+        id: "THYAO",
+        cat: "bist",
+        short: "THYAO",
+        pill: "DÜŞÜŞ",
+        dir: "down",
+        title: "TÜRK HAVA YOLLARI (THYAO)",
+        sub: "BIST 30 / VİOP Pay Vadeli • Havacılık",
+        tvSymbol: "BIST:THYAO",
+        interval: "60",
+        support: "300,50 TL Bölgesi",
+        stop: "317,80 TL Üstü",
+        target: "300,50 TL Hedef",
+        tf: "1 Saatlik (1S)",
+        conf: "%89 Güçlü",
+        strat: "Dirençten Satış",
+        consensus: "5/6 DÜŞÜŞ ONAYLI",
+        agents: [
+          { name: "1. Makro Rejim", tag: "SHORT UYGUN", type: "down", desc: "BIST 100 zayıf seyrederken endeks ağırlığı yüksek hisselerde satış baskısı var." },
+          { name: "2. Temel & Haber", tag: "MEVSİMSEL", type: "down", desc: "Kış dönemi yolcu doluluk marjlarında daralma fiyatlanıyor." },
+          { name: "3. Teknik Yapı", tag: "DİRENÇ REDDİ", type: "down", desc: "4S grafikte RSI negatif uyumsuzluk ve üst dirençten dönüş net." },
+          { name: "4. Likidite & AKD", tag: "SATICI AĞIRLIK", type: "down", desc: "İlk 5 aracı kurum dağılımında net para çıkışı gözleniyor." },
+          { name: "5. Sentez Kararı", tag: "KISA YÖN AKTİF", type: "down", desc: "Tepki yükselişleri direnç bölgesinde satış fırsatı olarak çalışıyor." },
+          { name: "6. Risk Motoru", tag: "R:R 1:2.2 OK", type: "up", desc: "Stop seviyesi net; kasa riski %1.5 ile sınırlandırılmalı." }
+        ]
+      },
+      {
+        id: "AKBNK",
+        cat: "bist",
+        short: "AKBNK",
+        pill: "YÜKSELİŞ",
+        dir: "up",
+        title: "AKBANK (AKBNK)",
+        sub: "BIST 30 / VİOP Pay Vadeli • Bankacılık",
+        tvSymbol: "BIST:AKBNK",
+        interval: "60",
+        support: "20S Ort. Desteği",
+        stop: "Son Destek Altı",
+        target: "Üst Kanal Direnci",
+        tf: "1 Saatlik (1S)",
+        conf: "%82 Pozitif",
+        strat: "Destekten Alım",
+        consensus: "4/6 YÜKSELİŞ ONAYLI",
+        agents: [
+          { name: "1. Makro Rejim", tag: "BANKA POZİTİF", type: "up", desc: "Faiz indirim döngüsü beklentisi bankacılık endeksini diri tutuyor." },
+          { name: "2. Temel & Haber", tag: "MARJ ARTIŞI", type: "up", desc: "Net faiz marjlarında toparlanma beklentisi yabancı ilgisini çekiyor." },
+          { name: "3. Teknik Yapı", tag: "GÜÇLÜ DURUŞ", type: "up", desc: "Endeks düşerken bile destek seviyelerini korumayı başarıyor." },
+          { name: "4. Likidite & AKD", tag: "YABANCI ALIMI", type: "up", desc: "Kurumsal alıcılar geri çekilmelerde tahtayı karşılıyor." },
+          { name: "5. Sentez Kararı", tag: "LONG UYGUN", type: "up", desc: "BIST içinde en diri kalan ana sektör liderlerinden biri." },
+          { name: "6. Risk Motoru", tag: "KADEMELİ", type: "up", desc: "Destek üzerinde kalındığı sürece yükseliş yönü korunur." }
+        ]
+      },
+      {
+id: "EREGL",
+        cat: "bist",
+        short: "EREGL",
+        pill: "DÜŞÜŞ",
+        dir: "down",
+        title: "EREĞLİ DEMİR ÇELİK (EREGL)",
+        sub: "BIST 30 / VİOP Pay Vadeli • Demir Çelik",
+        tvSymbol: "BIST:EREGL",
+        interval: "60",
+        support: "Ana Taban Bölgesi",
+        stop: "Düşen Trend Üstü",
+        target: "Alt Destek Testi",
+        tf: "1 Saatlik (1S)",
+        conf: "%80 Zayıf",
+        strat: "Düşüş Trendi",
+        consensus: "4/6 DÜŞÜŞ BASKISI",
+        agents: [
+          { name: "1. Makro Rejim", tag: "KÜRESEL ZAYIF", type: "down", desc: "Çin çelik fiyatları ve küresel sanayi yavaşlaması baskı yaratıyor." },
+          { name: "2. Temel & Haber", tag: "MARJ BASKISI", type: "down", desc: "Ton başına FAVÖK marjlarında güçlü bir toparlanma sinyali henüz yok." },
+          { name: "3. Teknik Yapı", tag: "ALÇALAN TEPE", type: "down", desc: "Her yükseliş bir önceki tepenin altında kalarak satış yiyor." },
+          { name: "4. Likidite & AKD", tag: "ZAYIF TALEP", type: "down", desc: "Tahtada kalıcı kurumsal alım iştahı düşük seyrediyor." },
+          { name: "5. Sentez Kararı", tag: "BEKLE / SHORT", type: "down", desc: "Düşen trend çizgisi yukarı kırılmadan dip avcılığı riskli." },
+          { name: "6. Risk Motoru", tag: "DİKKAT", type: "flat", desc: "Ani haber akışlarına karşı stop emri mutlaka aktif olmalı." }
+        ]
+      },
+      {
+        id: "ASELS",
+        cat: "bist",
+        short: "ASELS",
+        pill: "YÜKSELİŞ",
+        dir: "up",
+        title: "ASELSAN (ASELS)",
+        sub: "BIST 30 / Savunma Sanayii • İhracat Odaklı",
+        tvSymbol: "BIST:ASELS",
+        interval: "60",
+        support: "Yükselen Kanal Altı",
+        stop: "50S Ort. Altı",
+        target: "Yeni Zirve Bölgesi",
+        tf: "1 Saatlik (1S)",
+        conf: "%87 Güçlü",
+        strat: "Trend Takip",
+        consensus: "5/6 YÜKSELİŞ ONAYLI",
+        agents: [
+          { name: "1. Makro Rejim", tag: "SAVUNMA GÜÇLÜ", type: "up", desc: "Küresel savunma harcamalarındaki artış sektörü pozitif ayrıştırıyor." },
+          { name: "2. Temel & Haber", tag: "BAKİYE SİPARİŞ", type: "up", desc: "Yeni ihracat sözleşmeleri ve döviz bazlı gelir yapısı bilançoyu koruyor." },
+          { name: "3. Teknik Yapı", tag: "NET YÜKSELİŞ", type: "up", desc: "Endeksten bağımsız yükselen trend kanalı içinde hareket ediyor." },
+          { name: "4. Likidite & AKD", tag: "PARA GİRİŞİ", type: "up", desc: "Yatırım fonları ve kurumsal tarafta düzenli alım görülüyor." },
+          { name: "5. Sentez Kararı", tag: "GÜÇLÜ AL", type: "up", desc: "Piyasadaki en net yükseliş trendine sahip BIST 30 hisselerinden." },
+          { name: "6. Risk Motoru", tag: "TREND KORU", type: "up", desc: "Kâr al hedefleri yukarı yönlü iz süren stop ile takip edilebilir." }
+        ]
+      },
+      {
+        id: "KCHOL",
+        cat: "bist",
+        short: "KCHOL",
+        pill: "YATAY",
+        dir: "flat",
+        title: "KOÇ HOLDİNG (KCHOL)",
+        sub: "BIST 30 / Holding • Endeks Lokomotifi",
+        tvSymbol: "BIST:KCHOL",
+        interval: "60",
+        support: "Yatay Kanal Altı",
+        stop: "Kanal Kırılımı",
+        target: "Kanal Üst Bandı",
+        tf: "1 Saatlik (1S)",
+        conf: "%74 Dengeli",
+        strat: "Bant Ticareti",
+        consensus: "3/6 YATAY - DENGELİ",
+        agents: [
+          { name: "1. Makro Rejim", tag: "ENDEKS PARALEL", type: "flat", desc: "BIST 100 yön arayışı holding hisselerinde yatay seyir yaratıyor." },
+          { name: "2. Temel & Haber", tag: "İSKONTOLU", type: "up", desc: "Net aktif değer iskontosu uzun vadeli yatırımcılar için cazip." },
+          { name: "3. Teknik Yapı", tag: "BANT HAREKETİ", type: "flat", desc: "Belirli destek ve direnç aralığında gidip gelen sıkışma mevcut." },
+          { name: "4. Likidite & AKD", tag: "DENGELİ", type: "flat", desc: "Alıcı ve satıcı kurumlar birbirini dengeliyor." },
+          { name: "5. Sentez Kararı", tag: "DESTEKTE AL", type: "flat", desc: "Orta bölgede işlem yerine alt destek veya üst kırılım beklenmeli." },
+          { name: "6. Risk Motoru", tag: "DÜŞÜK RİSK", type: "up", desc: "Sert aşağı kırılım olmadıkça portföy dengeleyici olarak izlenebilir." }
+        ]
+      },
+      {
+        id: "TUPRS",
+        cat: "bist",
+        short: "TUPRS",
+        pill: "YATAY",
+        dir: "flat",
+        title: "TÜPRAŞ (TUPRS)",
+        sub: "BIST 30 / Enerji & Rafineri • Temettü",
+        tvSymbol: "BIST:TUPRS",
+        interval: "60",
+        support: "Güçlü Taban",
+        stop: "Taban Altı Kapanış",
+        target: "Direnç Bandı",
+        tf: "1 Saatlik (1S)",
+        conf: "%76 Dengeli",
+        strat: "Dip Oluşumu",
+        consensus: "3/6 DİP ARAYIŞI",
+        agents: [
+          { name: "1. Makro Rejim", tag: "ENERJİ NÖTR", type: "flat", desc: "Petrol fiyatlarındaki dalgalanma rafineri marjlarını sınırlı etkiliyor." },
+          { name: "2. Temel & Haber", tag: "NAKİT GÜCÜ", type: "up", desc: "Güçlü nakit pozisyonu ve temettü potansiyeli düşüşleri frenliyor." },
+          { name: "3. Teknik Yapı", tag: "TABAN OLUŞUMU", type: "flat", desc: "Satış baskısı yavaşladı; yatay taban oluşumu tamamlanıyor." },
+          { name: "4. Likidite & AKD", tag: "TOPLAMA", type: "up", desc: "Alt destek seviyelerinde uzun vadeli alıcılar devreye giriyor." },
+          { name: "5. Sentez Kararı", tag: "SABIRLI OL", type: "flat", desc: "Düşüş durdu ancak güçlü yükseliş için hacim artışı bekleniyor." },
+          { name: "6. Risk Motoru", tag: "ORTA RİSK", type: "up", desc: "Destek yakınında düşük riskli kademeli giriş imkanı tanıyor." }
         ]
       }
     ];
 
-    let activeIndex = 0;
+    let currentCat = "all";
+    let currentAsset = ASSETS[0];
 
-    function renderTickers() {
-      const bar = document.getElementById("tickerBar");
-      bar.innerHTML = signals.map((s, idx) => `
-        <div class="ticker-chip ${idx === activeIndex ? 'active' : ''}" onclick="selectSymbol(${idx})">
-          ${s.symbol}
-          <span class="badge-mini ${s.direction === 'SHORT' ? 'b-short' : 'b-long'}">${s.direction}</span>
-        </div>
-      `).join("");
-    }
-
-    function renderMain() {
-      const s = signals[activeIndex];
-      const isShort = s.direction === "SHORT";
-
-      document.getElementById("symName").textContent = s.symbol;
-      document.getElementById("symMarket").textContent = `${s.market} • Güven: %${s.confidence}`;
-
-      const pill = document.getElementById("dirPill");
-      pill.textContent = isShort ? "SHORT (SAT)" : "LONG (AL)";
-      pill.className = `dir-pill ${isShort ? 'dir-short' : 'dir-long'}`;
-
-      document.getElementById("valEntry").textContent = s.entry;
-      document.getElementById("valStop").textContent = s.stop;
-      document.getElementById("valTp").textContent = s.tp;
-      document.getElementById("valRR").textContent = s.rr;
-      document.getElementById("valLot").textContent = s.lot;
-
-      const grid = document.getElementById("agentsGrid");
-      grid.innerHTML = s.agents.map(a => `
-        <div class="agent-item" onclick="showToast('${a.name}: ${a.desc}')">
-          <div class="agent-head">
-            <span class="agent-name">${a.name}</span>
-            <span class="agent-status ${a.type === 'sell' ? 'st-sell' : 'st-ok'}">${a.status}</span>
-          </div>
-          <div class="agent-desc">${a.desc}</div>
-        </div>
-      `).join("");
-
-      const execBtn = document.getElementById("execBtn");
-      execBtn.textContent = `⚡ VİOP ${s.direction} EMİR VER`;
-      execBtn.className = `btn ${isShort ? 'btn-exec-short' : 'btn-exec-long'}`;
-    }
-
-    function selectSymbol(idx) {
-      activeIndex = idx;
-      renderTickers();
-      renderMain();
-    }
-
-    function copyPlan() {
-      const s = signals[activeIndex];
-      const text = `${s.symbol} | ${s.direction} | Giriş: ${s.entry} | Stop: ${s.stop} | Hedef: ${s.tp} | Lot: ${s.lot}`;
-      navigator.clipboard.writeText(text);
-      showToast("İşlem planı panoya kopyalandı!");
-    }
-
-    async function executeOrder() {
-      const s = signals[activeIndex];
-      const orderUrl = localStorage.getItem("algo_order_url");
-
-      if (!orderUrl) {
-        showToast(`Simülasyon: ${s.symbol} ${s.direction} emri hazır! (Canlı için ⚙ API bağlayın)`);
-        return;
+    function setCategory(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filtered = getFilteredAssets();
+      if (!filtered.some(a => a.id === currentAsset.id)) {
+        currentAsset = filtered[0];
       }
-
-      try {
-        showToast("Emir aracı kurum köprüsüne iletiliyor...");
-        const res = await fetch(orderUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(s)
-        });
-        if (res.ok) showToast(`✅ ${s.symbol} ${s.direction} emri iletildi!`);
-        else showToast("❌ Emir iletim hatası!");
-      } catch (e) {
-        showToast("❌ Bağlantı hatası! Webhook adresini kontrol edin.");
-      }
+      renderTabs();
+      renderAsset();
     }
 
-    async function refreshData() {
-      const feedUrl = localStorage.getItem("algo_feed_url");
-      if (!feedUrl) {
-        showToast("Ajan verileri güncellendi (Demo Modu)");
-        return;
-      }
-      try {
-      const res = await fetch(feedUrl);
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          signals = data;
-          activeIndex = 0;
-          renderTickers();
-          renderMain();
-          showToast("✅ Canlı 6-Ajan analizi yüklendi!");
-        }
-      } catch (e) {
-        showToast("❌ Veri çekilemedi!");
-      }
+    function getFilteredAssets() {
+      if (currentCat === "all") return ASSETS;
+      return ASSETS.filter(a => a.cat === currentCat);
     }
 
-    function toggleModal(open) {
-      const m = document.getElementById("apiModal");
-      if (open) {
-        document.getElementById("feedUrlInput").value = localStorage.getItem("algo_feed_url") || "";
-        document.getElementById("orderUrlInput").value = localStorage.getItem("algo_order_url") || "";
-        m.classList.add("open");
+    function renderTabs() {
+      const container = document.getElementById("tabsContainer");
+      const list = getFilteredAssets();
+      container.innerHTML = list.map(item => {
+        const isActive = item.id === currentAsset.id ? "active" : "";
+        const pillClass = item.dir === "up" ? "pill-up" : item.dir === "down" ? "pill-down" : "pill-flat";
+        return `
+          <button class="tab ${isActive}" onclick="selectAsset('${item.id}')">
+            <span>${item.short}</span>
+            <span class="tab-pill ${pillClass}">${item.pill}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectAsset(id) {
+      currentAsset = ASSETS.find(a => a.id === id) || ASSETS[0];
+      renderTabs();
+      renderAsset();
+    }
+
+    function renderAsset() {
+      document.getElementById("assetTitle").textContent = currentAsset.title;
+      document.getElementById("assetSub").textContent = currentAsset.sub;
+
+      const badge = document.getElementById("trendBadge");
+      const actionBtn = document.getElementById("actionBtn");
+      const sumTag = document.getElementById("agentSummaryTag");
+
+      badge.className = "trend-badge";
+      actionBtn.className = "btn-action";
+
+      if (currentAsset.dir === "up") {
+        badge.classList.add("trend-up");
+        badge.textContent = "▲ YÜKSELİŞ TRENDİ";
+        actionBtn.classList.add("bg-green");
+        sumTag.style.color = "var(--green)";
+      } else if (currentAsset.dir === "down") {
+        badge.classList.add("trend-down");
+        badge.textContent = "▼ DÜŞÜŞ TRENDİ";
+        actionBtn.classList.add("bg-red");
+        sumTag.style.color = "var(--red)";
       } else {
-        m.classList.remove("open");
+        badge.classList.add("trend-flat");
+        badge.textContent = "◆ YATAY / SIKIŞMA";
+        actionBtn.classList.add("bg-amber");
+        sumTag.style.color = "var(--amber)";
+      }
+
+      document.getElementById("lvlSupport").textContent = currentAsset.support;
+      document.getElementById("lvlStop").textContent = currentAsset.stop;
+      document.getElementById("lvlTarget").textContent = currentAsset.target;
+      document.getElementById("metaTf").textContent = currentAsset.tf;
+      document.getElementById("metaConf").textContent = currentAsset.conf;
+      document.getElementById("metaStrat").textContent = currentAsset.strat;
+      sumTag.textContent = currentAsset.consensus;
+
+      // 6 Ajan Kartları
+const grid = document.getElementById("agentsGrid");
+      grid.innerHTML = currentAsset.agents.map(ag => {
+        const tagCls = ag.type === "up" ? "tag-up" : ag.type === "down" ? "tag-down" : "tag-flat";
+        return `
+          <div class="agent-card">
+            <div class="agent-head">
+              <span class="agent-name">${ag.name}</span>
+              <span class="agent-tag ${tagCls}">${ag.tag}</span>
+            </div>
+            <div class="agent-desc">${ag.desc}</div>
+          </div>
+        `;
+      }).join("");
+
+      loadTradingViewChart(currentAsset.tvSymbol, currentAsset.interval);
+    }
+
+    function loadTradingViewChart(symbol, interval) {
+      const container = document.getElementById("tvChartContainer");
+      container.innerHTML = '<div id="tv_widget_inner" style="width:100%;height:100%;"></div>';
+
+      if (typeof TradingView !== "undefined") {
+        new TradingView.widget({
+          autosize: true,
+          symbol: symbol,
+          interval: interval,
+          timezone: "Europe/Istanbul",
+          theme: "dark",
+          style: "1",
+          locale: "tr",
+          toolbar_bg: "#0f172a",
+          enable_publishing: false,
+          hide_top_toolbar: false,
+          hide_legend: true,
+          save_image: false,
+          container_id: "tv_widget_inner"
+        });
       }
     }
 
-    function saveSettings() {
-      localStorage.setItem("algo_feed_url", document.getElementById("feedUrlInput").value.trim());
-      localStorage.setItem("algo_order_url", document.getElementById("orderUrlInput").value.trim());
-      toggleModal(false);
-      showToast("API adresleri kaydedildi!");
-      refreshData();
+    function refreshChart() {
+      loadTradingViewChart(currentAsset.tvSymbol, currentAsset.interval);
+      showToast("Canlı grafik ve veriler yenilendi!");
+    }
+
+    function copyReport() {
+      const lines = [
+        `📊 ${currentAsset.title}`,
+        `Yön: ${currentAsset.pill} | Güven: ${currentAsset.conf}`,
+        `Destek: ${currentAsset.support} | Stop: ${currentAsset.stop} | Hedef: ${currentAsset.target}`,
+        `Strateji: ${currentAsset.strat}`,
+        ...currentAsset.agents.map(a => `- ${a.name} (${a.tag}): ${a.desc}`)
+      ].join("\n");
+
+      navigator.clipboard.writeText(lines).then(() => {
+        showToast("Analiz özeti panoya kopyalandı!");
+      });
+    }
+
+    function openFullChart() {
+      const url = `https://tr.tradingview.com/chart/?symbol=${encodeURIComponent(currentAsset.tvSymbol)}`;
+      window.open(url, "_blank");
     }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
+      setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    // Başlat
-    renderTickers();
-    renderMain();
+    // Başlangıç
+    renderTabs();
+    renderAsset();
   </script>
 </body>
 </html>
