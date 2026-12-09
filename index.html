@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Global Piyasa, Proje & Bilanço İstihbarat Paneli</title>
+  <title>Global Piyasa, Proje & Bilanço Radarı</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -39,7 +39,6 @@
       margin: 0 auto;
     }
 
-    /* Üst Bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -79,7 +78,6 @@
       font-weight: 800;
     }
 
-    /* Sektör & Bölge Barı */
     .region-tabs {
       display: flex;
       gap: 6px;
@@ -108,20 +106,9 @@
       color: #ffffff;
     }
 
-    /* Varlık Sekmeleri */
     .tabs {
       display: flex;
       gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 9px;
-      scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-
-    .tab {
-      display: flex;
-gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
       margin-bottom: 9px;
@@ -156,7 +143,6 @@ gap: 6px;
       border-radius: 50%;
     }
 
-    /* KARAR KUTUSU */
     .decision-banner {
       border-radius: 13px;
       padding: 11px 10px;
@@ -210,7 +196,6 @@ gap: 6px;
       color: #e2e8f0;
     }
 
-    /* Canlı Grafik & Fiyat Kartı */
     .hero-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -252,7 +237,7 @@ gap: 6px;
 
     .chart-wrap {
       width: 100%;
-      height: 235px;
+      height: 245px;
       border-radius: 9px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -286,7 +271,6 @@ gap: 6px;
       margin-top: 2px;
     }
 
-    /* ŞİRKET PROJE, YATIRIM & BORÇ/NAKİT RÖNTGENİ KARTI */
     .intel-card {
       background: var(--card);
       border: 1px solid #334155;
@@ -379,7 +363,6 @@ gap: 6px;
       border-radius: 5px;
     }
 
-    /* Pozisyon Takip */
     .pos-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -419,14 +402,13 @@ gap: 6px;
     .pos-status {
       padding: 8px;
       border-radius: 8px;
-background: var(--card-soft);
+      background: var(--card-soft);
       font-size: 12px;
       display: none;
       justify-content: space-between;
       align-items: center;
     }
 
-    /* TradingView Canlı AL/SAT İbre */
     .tv-ta-wrap {
       background: var(--card);
       border: 1px solid var(--border);
@@ -448,13 +430,13 @@ background: var(--card-soft);
 
   <!-- Sektör & Bölge Kategorileri -->
   <div class="region-tabs">
-    <button class="reg-btn active" onclick="setRegion('defense', this)">🛡️ Savunma Sanayii</button>
+    <button class="reg-btn active" onclick="setRegion('crypto', this)">🪙 Kripto (7/24)</button>
+    <button class="reg-btn" onclick="setRegion('metal', this)">🥇 Altın & Gümüş</button>
+    <button class="reg-btn" onclick="setRegion('defense', this)">🛡️ Savunma Sanayii</button>
     <button class="reg-btn" onclick="setRegion('robot', this)">🤖 Robotik & AI</button>
     <button class="reg-btn" onclick="setRegion('pharma', this)">💊 İlaç & Biyotek</button>
     <button class="reg-btn" onclick="setRegion('const', this)">🏗️ İnşaat & GYO</button>
     <button class="reg-btn" onclick="setRegion('ipo', this)">🆕 Yeni Halka Arzlar</button>
-    <button class="reg-btn" onclick="setRegion('crypto', this)">🪙 Kripto (7/24)</button>
-    <button class="reg-btn" onclick="setRegion('metal', this)">🥇 Altın & Gümüş</button>
     <button class="reg-btn" onclick="setRegion('global', this)">🌍 ABD / Çin / Ortadoğu</button>
   </div>
 
@@ -472,8 +454,8 @@ background: var(--card-soft);
   <div class="hero-card">
     <div class="price-row">
       <div>
-        <div class="asset-name" id="assetTitle">ASELSAN (ASELS)</div>
-        <div class="asset-sub" id="assetSub">BIST 30 • Savunma Sanayii</div>
+        <div class="asset-name" id="assetTitle">BITCOIN (BTC/USDT)</div>
+        <div class="asset-sub" id="assetSub">Kripto Lideri • 7/24 Canlı 1D Akış</div>
       </div>
       <div class="live-price-box">
         <div class="live-price" id="livePrice">--</div>
@@ -548,173 +530,10 @@ background: var(--card-soft);
   <script src="https://s3.tradingview.com/tv.js"></script>
   <script>
     const ASSETS = [
-      // 1. SAVUNMA SANAYİİ (TR & ABD)
+      // KRİPTO (7/24)
       {
-        id: "ASELS", reg: "defense", short: "ASELSAN (TR)", title: "ASELSAN (BIST: ASELS)", sub: "Türkiye Savunma Devi • İhracat & Radar Sistemleri",
-        tv: "BIST:ASELS", yahoo: "ASELS.IS", unit: "₺",
-        health: "ok", healthLabel: "BAKİYE SİPARİŞ GÜÇLÜ",
-        debt: "Net Borç/FAVÖK 0.8x seviyesinde; kamu ve ihracat tahsilatlarıyla nakit akışı düzenli.",
-        payCap: "Borçlarını kendi faaliyet nakdiyle rahatlıkla çevirebiliyor, finansman krizi riski yok.",
-        stage: "12+ MİLYAR $ SİPARİŞ",
-        projects: "Çelik Kubbe hava savunma entegrasyonu, AESA burun radarları, KIZILELMA/KAAN aviyonik sistemleri ve yeni radar üretim tesisleri yatırımı devam ediyor."
-      },
-      {
-        id: "SDTTR", reg: "defense", short: "SDT UZAY (TR)", title: "SDT UZAY VE SAVUNMA (SDTTR)", sub: "BIST • Uydu, Radar & Elektronik Harp",
-        tv: "BIST:SDTTR", yahoo: "SDTTR.IS", unit: "₺",
-        health: "ok", healthLabel: "NET NAKİT POZİSYONU",
-        debt: "Kasasında net nakit fazlası bulunan, düşük finansal borçlu bilanço yapısına sahip.",
-        payCap: "Kısa vadeli borç ödeme sorunu yok; halka arz ve proje avanslarıyla özsermaye güçlü.",
-        stage: "YENİ TESİS & İHRACAT",
-        projects: "Ankara Uzay ve Havacılık İhtisas OSB'de yeni üretim kampüsü yatırımı ve uydu yer istasyonu / akıllı mühimmat güdüm sistemleri ihracatı sürüyor."
-      },
-      {
-        id: "PLTR", reg: "defense", short: "PALANTIR (ABD)", title: "PALANTIR TECHNOLOGIES (NYSE: PLTR)", sub: "ABD Savunma & Yapay Zeka Yazılım Devi",
-        tv: "NYSE:PLTR", yahoo: "PLTR", unit: "$",
-        health: "ok", healthLabel: "SIFIR BORÇ / 4+ MİLYAR $ NAKİT",
-        debt: "Kasasında 4 milyar doların üzerinde nakit ve kısa vadeli yatırım var; finansal borcu sıfıra yakın.",
-        payCap: "Borç ödeme riski bulunmuyor; yüksek serbest nakit akışı üretiyor.",
-        stage: "PENTAGON & NATO SÖZLEŞMELERİ",
-        projects: "ABD Ordusu TITAN yapay zeka savaş alanı projesi, Maven akıllı hedefleme sistemi ve ticari AIP platformu kurumsal büyümesi hızla ilerliyor."
-      },
-      {
-        id: "AVAV", reg: "defense", short: "AEROVIRONMENT (ABD)", title: "AEROVIRONMENT (NASDAQ: AVAV)", sub: "ABD Kamikaze İHA & Otonom Sistemler",
-        tv: "NASDAQ:AVAV", yahoo: "AVAV", unit: "$",
-        health: "ok", healthLabel: "DÜŞÜK BORÇ / HIZLI BÜYÜME",
-        debt: "Düşük borçluluk oranı ve artan ABD Savunma Bakanlığı siparişleriyle sağlıklı nakit akışı.",
-        payCap: "Kısa vadeli yükümlülüklerini rahat karşılıyor; üretim kapasitesi artırılıyor.",
-        stage: "SWITCHBLADE İHA TESLİMATI",
-        projects: "Switchblade 600 dolanan mühimmat sistemleri için ABD Ordusu ile yapılan yaklaşık 1 milyar dolarlık çok yıllı teslimat ve yeni insansız kara/hava araçları projeleri."
-      },
-
-      // 2. ROBOTİK & YAPAY ZEKA (ABD & TR)
-      {
-        id: "ISRG", reg: "robot", short: "INTUITIVE ROBOT (ABD)", title: "INTUITIVE SURGICAL (NASDAQ: ISRG)", sub: "Cerrahi Robotik Dünya Lideri • Da Vinci 5",
-        tv: "NASDAQ:ISRG", yahoo: "ISRG", unit: "$",
-        health: "ok", healthLabel: "7+ MİLYAR $ NAKİT / SIFIR BORÇ",
-        debt: "Borcu bulunmayan, kasasında 7 milyar doların üzerinde nakit tutan en sağlam teknoloji bilançolarından.",
-        payCap: "Tamamen kendi nakit akışıyla yeni robot nesillerini finanse ediyor.",
-        stage: "DA VINCI 5 KURULUMU",
-        projects: "Yeni nesil Da Vinci 5 cerrahi robot sistemlerinin dünya genelindeki hastanelere kurulumu ve tek kullanımlık robotik enstrüman satışları büyüyor."
-      },
-      {
-        id: "SYM", reg: "robot", short: "SYMBOTIC ROBOT (ABD)", title: "SYMBOTIC INC (NASDAQ: SYM)", sub: "Yapay Zeka Destekli Depo & Lojistik Robotları",
-        tv: "NASDAQ:SYM", yahoo: "SYM", unit: "$",
-        health: "ok", healthLabel: "YÜKSEK NAKİT / SIFIR BORÇ",
-        debt: "Uzun vadeli banka borcu yok; Walmart ve büyük perakende devlerinden alınan proje peşinatlarıyla nakit güçlü.",
-        payCap: "Borç baskısı altında değil; kurulum hızı arttıkça kârlılık marjı genişliyor.",
-        stage: "22+ MİLYAR $ SİPARİŞ DEFTERİ",
-        projects: "Walmart'ın 42 bölgesel dağıtım merkezinin tamamen otonom yapay zeka robotlarıyla otomasyonu ve yeni GreenBox depo-hizmet ortaklığı."
-      },
-      {
-        id: "NVDA", reg: "robot", short: "NVIDIA AI/ROBOT", title: "NVIDIA CORP (NASDAQ: NVDA)", sub: "Yapay Zeka Çipleri & İnsansı Robot Platformu",
-        tv: "NASDAQ:NVDA", yahoo: "NVDA", unit: "$",
-        health: "ok", healthLabel: "DEV NAKİT AKIŞI",
-        debt: "On milyarlarca dolarlık nakit rezervi ve çeyreklik rekor serbest nakit akışı ile borç sorunu yok.",
-        payCap: "Borçlarının katbekat üzerinde nakit üretiyor ve kendi hisselerini geri alıyor.",
-        stage: "BLACKWELL & PROJECT GR00T",
-        projects: "Blackwell yapay zeka veri merkezi çipleri ve insansı robotlar için geliştirilen Project GR00T / Jetson Thor robotik beyin platformu yatırımları."
-      },
-      {
-        id: "MIATK", reg: "robot", short: "MİA TEKNOLOJİ (TR)", title: "MİA TEKNOLOJİ (BIST: MIATK)", sub: "Türkiye • Yapay Zeka, Savunma & Akıllı Sistemler",
-        tv: "BIST:MIATK", yahoo: "MIATK.IS", unit: "₺",
-        health: "ok", healthLabel: "DÜŞÜK BORÇ / YÜKSEK MARJ",
-        debt: "Düşük finansal borçluluk ve yüksek yazılım faaliyet kâr marjı ile likit yapıya sahip.",
-        payCap: "Kısa vadeli borçlarını mevcut dönen varlıklarıyla rahat karşılıyor.",
-        stage: "YAPAY ZEKA & METAVERSE / SAVUNMA",
-        projects: "Biyometrik güvenlik sistemleri, sağlık bilişimi, elektrikli mobilite yazılımı ve NATO/savunma odaklı yapay zeka AR-GE projeleri."
-      },
-
-      // 3. İLAÇ & BİYOTEKNOLOJİ (ABD & TR)
-      {
-        id: "LLY", reg: "pharma", short: "ELI LILLY (ABD)", title: "ELI LILLY AND CO (NYSE: LLY)", sub: "Dünyanın En Değerli İlaç Devi • Obezite & Onkoloji",
-        tv: "NYSE:LLY", yahoo: "LLY", unit: "$",
-        health: "ok", healthLabel: "GÜÇLÜ NAKİT / DEV YATIRIM",
-        debt: "Artan ilaç satış gelirleriyle borç çevirme oranı çok yüksek; yatırım yapılabilir en üst kredi notuna sahip.",
-        payCap: "Borç ödemede hiçbir sıkıntı yok; nakit akışı yeni fabrika yatırımlarını rahat karşılıyor.",
-        stage: "18+ MİLYAR $ FABRİKA YATIRIMI",
-        projects: "Mounjaro/Zepbound üretim kapasitesini iki katına çıkarmak için ABD ve Avrupa'da kurulan dev üretim tesisleri ve yeni nesil Alzheimer/Onkoloji ilaç fazları."
-      },
-      {
-        id: "NVO", reg: "pharma", short: "NOVO NORDISK (AVRUPA/ABD)", title: "NOVO NORDISK (NYSE: NVO)", sub: "Diyabet & Obezite Tedavisi Lideri",
-        tv: "NYSE:NVO", yahoo: "NVO", unit: "$",
-        health: "ok", healthLabel: "YÜKSEK NAKİT & KÂRLILIK",
-        debt: "Düşük borç oranı ve %40'ın üzerindeki faaliyet kâr marjı ile son derece sağlam bilanço.",
-        payCap: "Borç ödeme kapasitesi çok yüksek; temettü ve hisse geri alımı sürdürüyor.",
-        stage: "ÜRETİM KAPASİTESİ ARTIŞI",
-        projects: "Ozempic ve Wegovy küresel arzını büyütmek için Catalent üretim tesislerinin devralınması ve yeni nesil CagriSema Faz-3 klinik çalışmaları."
-      },
-      {
-        id: "GENIL", reg: "pharma", short: "GEN İLAÇ (TR)", title: "GEN İLAÇ VE SAĞLIK (BIST: GENIL)", sub: "Türkiye • Nadir Hastalıklar & Biyoteknoloji",
-        tv: "BIST:GENIL", yahoo: "GENIL.IS", unit: "₺",
-        health: "ok", healthLabel: "İHRACAT & ÜRETİM ODAKLI",
-        debt: "Stok ve ticari alacak döngüsü kamu/SGK ödemelerine bağlı; finansal borç yönetimi dengeli.",
-        payCap: "Faaliyet kârı ile finansman giderlerini karşılayabiliyor; kur farkı riskini ihracatla dengeliyor.",
-        stage: "ANKARA BİYOTEKNOLOJİ TESİSİ",
-        projects: "Yüksek katma değerli nadir hastalık ilaçlarının yerli üretimi için Ankara'da kurulan biyoteknolojik ilaç üretim tesisi ve Orta Asya/Balkanlar ihracatı."
-      },
-
-      // 4. İNŞAAT & GYO (BORÇ & PROJE RÖNTGENİ)
-      {
-id: "ENKAI", reg: "const", short: "ENKA İNŞAAT (TR)", title: "ENKA İNŞAAT VE SANAYİ (BIST: ENKAI)", sub: "Global Müteahhitlik & Enerji • Nakit Kralı",
-        tv: "BIST:ENKAI", yahoo: "ENKAI.IS", unit: "₺",
-        health: "ok", healthLabel: "5+ MİLYAR $ NAKİT / SIFIR RİSK",
-        debt: "Borsa İstanbul'un nakit pozisyonu en güçlü şirketi; kasasında milyarlarca dolarlık eurobond ve nakit var.",
-        payCap: "Borç ödeme sorunu kesinlikle yok; aksine faiz ve kupon geliri elde ediyor.",
-        stage: "AVRUPA & ORTADOĞU PROJELERİ",
-        projects: "Avrupa'da enerji santrali ve altyapı projeleri, yeni veri merkezi inşaatları ve yüksek doluluklu gayrimenkul portföyü ile kesintisiz iş alımı."
-      },
-      {
-        id: "EKGYO", reg: "const", short: "EMLAK KONUT (TR)", title: "EMLAK KONUT GYO (BIST: EKGYO)", sub: "Türkiye'nin En Büyük Gayrimenkul Yatırım Ortaklığı",
-        tv: "BIST:EKGYO", yahoo: "EKGYO.IS", unit: "₺",
-        health: "warn", healthLabel: "PROJE TESLİMİ & FAİZ HASSASİYETİ",
-        debt: "Devasa arsa stoğu ve devam eden şantiyeler nedeniyle yüksek işletme sermayesi kullanıyor; yüksek faiz ortamı konut satış hızını etkiliyor.",
-        payCap: "Arsa satış gelirleri ve hakedişlerle borcunu çeviriyor ancak nakit akışı proje teslim takvimine ve faiz indirimlerine duyarlı.",
-        stage: "YENİ İHALE & TESLİM DÖNEMİ",
-        projects: "İstanbul ve Anadolu'daki büyük ölçekli gelir paylaşımı projeleri, Fikirtepe/deprem bölgesi taahhüt işleri ve yeni arsa ihaleleri devam ediyor."
-      },
-      {
-        id: "TRGYO", reg: "const", short: "TORUNLAR GYO (TR)", title: "TORUNLAR GYO (BIST: TRGYO)", sub: "AVM, Ofis & Karma Konut Projeleri",
-        tv: "BIST:TRGYO", yahoo: "TRGYO.IS", unit: "₺",
-        health: "ok", healthLabel: "BORÇ AZALDI / KİRA GELİRİ GÜÇLÜ",
-        debt: "Geçmiş yıllardaki döviz borcunu büyük oranda eritti; AVM kira gelirleriyle düzenli nakit üretiyor.",
-        payCap: "Kira tahsilatları borç servisini rahatlıkla karşılıyor; geçmişe göre çok daha düşük kaldıraçlı.",
-        stage: "5. LEVENT & AVM DOLULUĞU",
-        projects: "5. Levent konut etabı teslimleri, Mall of İstanbul ve Torium AVM'lerde %98 üzeri doluluk oranı ile enflasyona endeksli kira artışı."
-      },
-
-      // 5. YENİ HALKA ARZLAR & BÜYÜME ŞİRKETLERİ
-      {
-        id: "ARM", reg: "ipo", short: "ARM HOLDINGS (ABD)", title: "ARM HOLDINGS PLC (NASDAQ: ARM)", sub: "Yeni Nesil Çip Mimarisi • Yapay Zeka Lisansları",
-        tv: "NASDAQ:ARM", yahoo: "ARM", unit: "$",
-        health: "ok", healthLabel: "SIFIR BORÇ / %95 BRÜT MARJ",
-        debt: "Halka arz sonrası kasası nakit dolu, finansal borcu bulunmuyor ve lisans modeliyle yüksek nakit üretiyor.",
-        payCap: "Borç riski yok; araştırma-geliştirme yatırımlarını kendi nakdiyle yapıyor.",
-        stage: "V9 AI MİMARİ GEÇİŞİ",
-        projects: "Tüm akıllı telefonlar ve yeni yapay zeka sunucu işlemcilerinde Armv9 lisans ücretlerinin iki katına çıkması ve bulut devleriyle özel çip anlaşmaları."
-      },
-      {
-        id: "RBRK", reg: "ipo", short: "RUBRIK AI (ABD)", title: "RUBRIK INC (NYSE: RBRK)", sub: "Yeni Halka Arz • Siber Güvenlik & Veri Koruması",
-        tv: "NYSE:RBRK", yahoo: "RBRK", unit: "$",
-        health: "warn", healthLabel: "HIZLI BÜYÜME / AR-GE YATIRIMI",
-        debt: "Halka arz geliriyle kasasında güçlü nakit var ancak agresif büyüme ve AR-GE harcamaları nedeniyle henüz net kâra geçiş aşamasında.",
-        payCap: "Mevcut nakit rezervi önümüzdeki yılların operasyonlarını ve borç ödemelerini rahat karşılıyor.",
-        stage: "BULUT GÜVENLİK ABONELİĞİ",
-        projects: "Microsoft destekli yapay zeka veri güvenliği platformu ve yıllık tekrarlayan abonelik gelirlerinde (ARR) %40 üzeri büyüme."
-      },
-      {
-        id: "OBAMS", reg: "ipo", short: "OBA MAKARNA (TR)", title: "OBA MAKARNA (BIST: OBAMS)", sub: "BIST • İhracat Lideri Gıda Üreticisi",
-        tv: "BIST:OBAMS", yahoo: "OBAMS.IS", unit: "₺",
-        health: "ok", healthLabel: "HALKA ARZ NAKDİ & İHRACAT",
-        debt: "Halka arz gelirinin önemli kısmı finansal borç kapatma ve işletme sermayesinde kullanıldı; 100+ ülkeye döviz bazlı ihracat yapıyor.",
-        payCap: "İhracat tahsilatları ile kısa vadeli yükümlülüklerini dengeli şekilde ödüyor.",
-        stage: "KAPASİTE & GÜNEŞ ENERJİSİ",
-        projects: "Sakarya ve Gaziantep fabrikalarında modernizasyon, üretim kapasitesi artışı ve maliyet düşürücü çatı GES (güneş enerjisi) yatırımları."
-      },
-
-      // 6. KRİPTO (7/24)
-      {
-        id: "BTC", reg: "crypto", short: "BITCOIN (BTC)", title: "BITCOIN (BTC/USDT)", sub: "Kripto Lideri • Spot ETF & Kurumsal Talep",
-        tv: "BINANCE:BTCUSDT", binance: "BTCUSDT", unit: "$",
+        id: "BTC", reg: "crypto", short: "BITCOIN (BTC)", title: "BITCOIN (BTC/USDT)", sub: "Kripto Lideri • 7/24 Canlı 1D Akış",
+        tv: "BINANCE:BTCUSDT", tvInterval: "1", binance: "BTCUSDT", unit: "$",
         health: "ok", healthLabel: "KURUMSAL ETF GİRİŞİ",
         debt: "Merkeziyetsiz ağ; BlackRock ve Fidelity Spot ETF'leri üzerinden düzenli kurumsal fon girişi alıyor.",
         payCap: "Arzı 21 milyon ile sınırlı; halving sonrası madenci satış baskısı azalmış durumda.",
@@ -722,8 +541,8 @@ id: "ENKAI", reg: "const", short: "ENKA İNŞAAT (TR)", title: "ENKA İNŞAAT VE
         projects: "ABD ve küresel emeklilik fonlarının Bitcoin ETF tahsisleri ve kurumsal hazine rezervlerine eklenme süreci."
       },
       {
-        id: "ETH", reg: "crypto", short: "ETHEREUM (ETH)", title: "ETHEREUM (ETH/USDT)", sub: "Akıllı Kontrat & Tokenizasyon Ağı",
-        tv: "BINANCE:ETHUSDT", binance: "ETHUSDT", unit: "$",
+        id: "ETH", reg: "crypto", short: "ETHEREUM (ETH)", title: "ETHEREUM (ETH/USDT)", sub: "Akıllı Kontrat & Tokenizasyon Ağı • 7/24",
+        tv: "BINANCE:ETHUSDT", tvInterval: "1", binance: "ETHUSDT", unit: "$",
         health: "ok", healthLabel: "STAKING & KURUMSAL AĞ",
         debt: "En büyük merkeziyetsiz finans (DeFi) ve gerçek dünya varlıkları (RWA) altyapısı.",
         payCap: "Staking getirisi ve ağ işlem ücretleriyle ekosistem kendi kendini finanse ediyor.",
@@ -731,19 +550,28 @@ id: "ENKAI", reg: "const", short: "ENKA İNŞAAT (TR)", title: "ENKA İNŞAAT VE
         projects: "Kurumsal fonların tahvil ve fon tokenizasyonu projeleri ile Katman-2 (Arbitrum/Base) ölçekleme güncellemeleri."
       },
       {
-        id: "SOL", reg: "crypto", short: "SOLANA (SOL)", title: "SOLANA (SOL/USDT)", sub: "Yüksek Hızlı Blokzincir • Yüksek Volatilite",
-        tv: "BINANCE:SOLUSDT", binance: "SOLUSDT", unit: "$",
+        id: "SOL", reg: "crypto", short: "SOLANA (SOL)", title: "SOLANA (SOL/USDT)", sub: "Yüksek Hızlı Blokzincir • 7/24",
+        tv: "BINANCE:SOLUSDT", tvInterval: "1", binance: "SOLUSDT", unit: "$",
         health: "ok", healthLabel: "YÜKSEK İŞLEM HACMİ",
         debt: "Düşük işlem maliyeti ve yüksek hızıyla bireysel ve kurumsal uygulama geliştiricilerini çekiyor.",
-        payCap: "Ağ aktivitesi ve merkeziyetsiz borsa hacmi tüm zamanların zirve seviyelerinde.",
+        payCap: "Ağ aktivitesi ve merkeziyetsiz borsa hacmi yüksek likidite sağlıyor.",
         stage: "FIREDANCER HIZ YÜKSELTMESİ",
         projects: "Saniyede 1 milyon işlem kapasitesi hedefleyen Firedancer doğrulayıcı istemcisi ve mobil Web3 ekosistemi."
       },
-
-      // 7. ALTIN & GÜMÜŞ
       {
-        id: "GAUTRY", reg: "metal", short: "GRAM ALTIN", title: "GRAM ALTIN (TL)", sub: "Anlık Gram Altın / TL",
-        tv: "FX_IDC:XAUTRYG", binance: "PAXGUSDT", isGram: true, unit: "₺",
+        id: "XRP", reg: "crypto", short: "RIPPLE (XRP)", title: "RIPPLE (XRP/USDT)", sub: "Sınır Ötesi Bankacılık Ödeme Ağı • 7/24",
+        tv: "BINANCE:XRPUSDT", tvInterval: "1", binance: "XRPUSDT", unit: "$",
+        health: "ok", healthLabel: "BANKA ENTEGRASYONLARI",
+        debt: "Ripple Labs yüksek nakit rezervi ve RLUSD stabil coin altyapısıyla kurumsal ortaklıkları büyütüyor.",
+        payCap: "Küresel ödeme koridorlarında anlık likidite çözümü sunuyor.",
+        stage: "RLUSD & ETF BAŞVURULARI",
+        projects: "Kurumsal bankalar arası ödeme koridorları ve ABD'de bekleyen spot XRP ETF başvuruları."
+      },
+
+      // ALTIN & GÜMÜŞ
+      {
+        id: "GAUTRY", reg: "metal", short: "GRAM ALTIN", title: "GRAM ALTIN (TL)", sub: "Anlık Gram Altın / TL • 1D Mum",
+        tv: "FX_IDC:XAUTRYG", tvInterval: "1", binance: "PAXGUSDT", isGram: true, unit: "₺",
         health: "ok", healthLabel: "MERKEZ BANKASI TALEBİ",
         debt: "Karşı taraf veya iflas riski olmayan fiziki değer saklama aracı.",
         payCap: "Ons altın ve Dolar/TL kurundaki hareketlerden çift yönlü destek alıyor.",
@@ -751,19 +579,188 @@ id: "ENKAI", reg: "const", short: "ENKA İNŞAAT (TR)", title: "ENKA İNŞAAT VE
         projects: "Küresel merkez bankalarının rezerv çeşitlendirme alımları ve jeopolitik risk primleri."
       },
       {
-        id: "XAGTRY", reg: "metal", short: "GRAM GÜMÜŞ", title: "GRAM GÜMÜŞ (TL)", sub: "Anlık Gram Gümüş / TL • Sanayi + Değerli Metal",
-        tv: "FX_IDC:XAGTRYG", yahoo: "SI=F", isSilverGram: true, unit: "₺",
-        health: "ok", healthLabel: "ARZ AÇIĞI MEVCUT",
+        id: "XAUUSD", reg: "metal", short: "ONS ALTIN", title: "ONS ALTIN (XAU/USD)", sub: "Uluslararası Spot Ons Altın • 1D Mum",
+        tv: "OANDA:XAUUSD", tvInterval: "1", binance: "PAXGUSDT", unit: "$",
+        health: "ok", healthLabel: "KÜRESEL REZERV ARACI",
+        debt: "Enflasyon ve faiz indirim döngülerinde ana korunma varlığı.",
+        payCap: "Dünya genelinde 24 saat kesintisiz derin likiditeye sahip.",
+        stage: "FAİZ İNDİRİMİ DESTEĞİ",
+        projects: "Merkez bankalarının altın rezervlerini artırma politikaları."
+      },
+      {
+        id: "XAGTRY", reg: "metal", short: "GRAM GÜMÜŞ", title: "GRAM GÜMÜŞ (TL)", sub: "Anlık Gram Gümüş / TL • 1D Mum",
+        tv: "FX_IDC:XAGTRYG", tvInterval: "1", yahoo: "SI=F", isSilverGram: true, unit: "₺",
+        health: "ok", healthLabel: "FİZİKİ ARZ AÇIĞI",
         debt: "Küresel gümüş piyasası üst üste 4. yılında da fiziki arz açığı veriyor.",
         payCap: "Hem değerli metal hem de endüstriyel hammadde olarak talep görüyor.",
         stage: "GÜNEŞ PANELİ & AI TALEBİ",
         projects: "Güneş enerjisi panelleri, elektrikli araç bataryaları ve yapay zeka veri merkezi donanımlarında artan fiziki gümüş tüketimi."
       },
 
-      // 8. ABD / ÇİN / ORTADOĞU ENDEKSLERİ
+      // SAVUNMA SANAYİİ
       {
-        id: "NDX", reg: "global", short: "NASDAQ 100 (ABD)", title: "NASDAQ 100 (ABD TEKNOLOJİ)", sub: "Apple, NVIDIA, Microsoft, Amazon Endeksi",
-        tv: "FOREXCOM:NSXUSD", yahoo: "^IXIC", unit: "$",
+        id: "ASELS", reg: "defense", short: "ASELSAN (TR)", title: "ASELSAN (BIST: ASELS)", sub: "Türkiye Savunma Devi • İhracat & Radar",
+        tv: "BIST:ASELS", tvInterval: "1", yahoo: "ASELS.IS", unit: "₺",
+        health: "ok", healthLabel: "12+ MİLYAR $ SİPARİŞ",
+        debt: "Net Borç/FAVÖK 0.8x seviyesinde; kamu ve ihracat tahsilatlarıyla nakit akışı düzenli.",
+        payCap: "Borçlarını kendi faaliyet nakdiyle rahatlıkla çevirebiliyor, finansman krizi riski yok.",
+        stage: "ÇELİK KUBBE & RADAR",
+        projects: "Çelik Kubbe hava savunma entegrasyonu, AESA burun radarları, KIZILELMA/KAAN aviyonik sistemleri ve yeni radar tesisleri yatırımı."
+      },
+      {
+        id: "SDTTR", reg: "defense", short: "SDT UZAY (TR)", title: "SDT UZAY VE SAVUNMA (SDTTR)", sub: "BIST • Uydu, Radar & Elektronik Harp",
+        tv: "BIST:SDTTR", tvInterval: "1", yahoo: "SDTTR.IS", unit: "₺",
+        health: "ok", healthLabel: "NET NAKİT POZİSYONU",
+        debt: "Kasasında net nakit fazlası bulunan, düşük finansal borçlu bilanço yapısına sahip.",
+        payCap: "Kısa vadeli borç ödeme sorunu yok; proje avanslarıyla özsermaye güçlü.",
+        stage: "YENİ KAMPÜS YATIRIMI",
+        projects: "Ankara Uzay ve Havacılık İhtisas OSB'de yeni üretim kampüsü yatırımı ve uydu yer istasyonu / akıllı mühimmat güdüm sistemleri ihracatı."
+      },
+      {
+        id: "PLTR", reg: "defense", short: "PALANTIR (ABD)", title: "PALANTIR TECHNOLOGIES (NYSE: PLTR)", sub: "ABD Savunma & Yapay Zeka Yazılım Devi",
+        tv: "NYSE:PLTR", tvInterval: "1", yahoo: "PLTR", unit: "$",
+        health: "ok", healthLabel: "SIFIR BORÇ / 4+ MİLYAR $ NAKİT",
+        debt: "Kasasında 4 milyar doların üzerinde nakit ve kısa vadeli yatırım var; finansal borcu sıfıra yakın.",
+        payCap: "Borç ödeme riski bulunmuyor; yüksek serbest nakit akışı üretiyor.",
+        stage: "PENTAGON & NATO SÖZLEŞMELERİ",
+        id: "AVAV", reg: "defense", short: "AEROVIRONMENT (ABD)", title: "AEROVIRONMENT (NASDAQ: AVAV)", sub: "ABD Kamikaze İHA & Otonom Sistemler",
+        tv: "NASDAQ:AVAV", tvInterval: "1", yahoo: "AVAV", unit: "$",
+        health: "ok", healthLabel: "DÜŞÜK BORÇ / HIZLI BÜYÜME",
+        debt: "Düşük borçluluk oranı ve artan ABD Savunma Bakanlığı siparişleriyle sağlıklı nakit akışı.",
+        payCap: "Kısa vadeli yükümlülüklerini rahat karşılıyor; üretim kapasitesi artırılıyor.",
+        stage: "SWITCHBLADE İHA TESLİMATI",
+        projects: "Switchblade 600 dolanan mühimmat sistemleri için ABD Ordusu ile yapılan yaklaşık 1 milyar dolarlık çok yıllı teslimat projesi."
+      },
+
+      // ROBOTİK & AI
+      {
+        id: "ISRG", reg: "robot", short: "INTUITIVE ROBOT (ABD)", title: "INTUITIVE SURGICAL (NASDAQ: ISRG)", sub: "Cerrahi Robotik Dünya Lideri • Da Vinci 5",
+        tv: "NASDAQ:ISRG", tvInterval: "1", yahoo: "ISRG", unit: "$",
+        health: "ok", healthLabel: "7+ MİLYAR $ NAKİT / SIFIR BORÇ",
+        debt: "Borcu bulunmayan, kasasında 7 milyar doların üzerinde nakit tutan en sağlam teknoloji bilançolarından.",
+        payCap: "Tamamen kendi nakit akışıyla yeni robot nesillerini finanse ediyor.",
+        stage: "DA VINCI 5 KURULUMU",
+        projects: "Yeni nesil Da Vinci 5 cerrahi robot sistemlerinin dünya genelindeki hastanelere kurulumu ve robotik enstrüman satışları."
+      },
+      {
+        id: "SYM", reg: "robot", short: "SYMBOTIC ROBOT (ABD)", title: "SYMBOTIC INC (NASDAQ: SYM)", sub: "Yapay Zeka Destekli Depo & Lojistik Robotları",
+        tv: "NASDAQ:SYM", tvInterval: "1", yahoo: "SYM", unit: "$",
+        health: "ok", healthLabel: "22+ MİLYAR $ SİPARİŞ DEFTERİ",
+        debt: "Uzun vadeli banka borcu yok; Walmart ve büyük perakende devlerinden alınan proje peşinatlarıyla nakit güçlü.",
+        payCap: "Borç baskısı altında değil; kurulum hızı arttıkça kârlılık marjı genişliyor.",
+        stage: "WALMART OTONOM DEPO",
+        projects: "Walmart'ın 42 bölgesel dağıtım merkezinin tamamen otonom yapay zeka robotlarıyla otomasyonu ve GreenBox ortaklığı."
+      },
+      {
+        id: "NVDA", reg: "robot", short: "NVIDIA AI/ROBOT", title: "NVIDIA CORP (NASDAQ: NVDA)", sub: "Yapay Zeka Çipleri & İnsansı Robot Platformu",
+        tv: "NASDAQ:NVDA", tvInterval: "1", yahoo: "NVDA", unit: "$",
+        health: "ok", healthLabel: "DEV NAKİT AKIŞI",
+        debt: "On milyarlarca dolarlık nakit rezervi ve çeyreklik rekor serbest nakit akışı ile borç sorunu yok.",
+        payCap: "Borçlarının katbekat üzerinde nakit üretiyor ve kendi hisselerini geri alıyor.",
+        stage: "BLACKWELL & PROJECT GR00T",
+        projects: "Blackwell yapay zeka veri merkezi çipleri ve insansı robotlar için geliştirilen Project GR00T / Jetson Thor platformu."
+      },
+      {
+        id: "MIATK", reg: "robot", short: "MİA TEKNOLOJİ (TR)", title: "MİA TEKNOLOJİ (BIST: MIATK)", sub: "Türkiye • Yapay Zeka, Savunma & Akıllı Sistemler",
+        tv: "BIST:MIATK", tvInterval: "1", yahoo: "MIATK.IS", unit: "₺",
+        health: "ok", healthLabel: "DÜŞÜK BORÇ / YÜKSEK MARJ",
+        debt: "Düşük finansal borçluluk ve yüksek yazılım faaliyet kâr marjı ile likit yapıya sahip.",
+        payCap: "Kısa vadeli borçlarını mevcut dönen varlıklarıyla rahat karşılıyor.",
+        stage: "YAPAY ZEKA & SAVUNMA AR-GE",
+        projects: "Biyometrik güvenlik sistemleri, sağlık bilişimi, elektrikli mobilite yazılımı ve NATO/savunma odaklı yapay zeka projeleri."
+      },
+
+      // İLAÇ & BİYOTEKNOLOJİ
+      {
+        id: "LLY", reg: "pharma", short: "ELI LILLY (ABD)", title: "ELI LILLY AND CO (NYSE: LLY)", sub: "Dünyanın En Değerli İlaç Devi",
+        tv: "NYSE:LLY", tvInterval: "1", yahoo: "LLY", unit: "$",
+        health: "ok", healthLabel: "18+ MİLYAR $ FABRİKA YATIRIMI",
+        debt: "Artan ilaç satış gelirleriyle borç çevirme oranı çok yüksek; en üst kredi notuna sahip.",
+        payCap: "Borç ödemede hiçbir sıkıntı yok; nakit akışı yeni fabrika yatırımlarını rahat karşılıyor.",
+        stage: "MOUNJARO & ONKOLOJİ FAZLARI",
+        projects: "Mounjaro/Zepbound üretim kapasitesini iki katına çıkarmak için ABD ve Avrupa'da kurulan dev üretim tesisleri."
+      },
+      {
+        id: "NVO", reg: "pharma", short: "NOVO NORDISK (AVRUPA)", title: "NOVO NORDISK (NYSE: NVO)", sub: "Diyabet & Obezite Tedavisi Lideri",
+        tv: "NYSE:NVO", tvInterval: "1", yahoo: "NVO", unit: "$",
+        health: "ok", healthLabel: "YÜKSEK NAKİT & KÂRLILIK",
+        debt: "Düşük borç oranı ve %40'ın üzerindeki faaliyet kâr marjı ile son derece sağlam bilanço.",
+        payCap: "Borç ödeme kapasitesi çok yüksek; temettü ve hisse geri alımı sürdürüyor.",
+        stage: "ÜRETİM KAPASİTESİ ARTIŞI",
+        projects: "Ozempic ve Wegovy küresel arzını büyütmek için yeni üretim tesislerinin devralınması ve CagriSema klinik çalışmaları."
+      },
+      {
+        id: "GENIL", reg: "pharma", short: "GEN İLAÇ (TR)", title: "GEN İLAÇ VE SAĞLIK (BIST: GENIL)", sub: "Türkiye • Nadir Hastalıklar & Biyoteknoloji",
+        tv: "BIST:GENIL", tvInterval: "1", yahoo: "GENIL.IS", unit: "₺",
+        health: "ok", healthLabel: "İHRACAT & ÜRETİM ODAKLI",
+        debt: "Stok ve ticari alacak döngüsü kamu/SGK ödemelerine bağlı; finansal borç yönetimi dengeli.",
+        payCap: "Faaliyet kârı ile finansman giderlerini karşılayabiliyor; kur riskini ihracatla dengeliyor.",
+        stage: "ANKARA BİYOTEKNOLOJİ TESİSİ",
+        projects: "Yüksek katma değerli nadir hastalık ilaçlarının yerli üretimi için Ankara'da kurulan biyoteknolojik ilaç üretim tesisi."
+      },
+
+      // İNŞAAT & GYO
+      {
+        id: "ENKAI", reg: "const", short: "ENKA İNŞAAT (TR)", title: "ENKA İNŞAAT VE SANAYİ (BIST: ENKAI)", sub: "Global Müteahhitlik & Enerji • Nakit Kralı",
+        tv: "BIST:ENKAI", tvInterval: "1", yahoo: "ENKAI.IS", unit: "₺",
+        health: "ok", healthLabel: "5+ MİLYAR $ NAKİT / SIFIR RİSK",
+        debt: "Borsa İstanbul'un nakit pozisyonu en güçlü şirketi; kasasında milyarlarca dolarlık eurobond ve nakit var.",
+        payCap: "Borç ödeme sorunu kesinlikle yok; aksine faiz ve kupon geliri elde ediyor.",
+        stage: "AVRUPA & ORTADOĞU PROJELERİ",
+        projects: "Avrupa'da enerji santrali ve altyapı projeleri, yeni veri merkezi inşaatları ve yüksek doluluklu gayrimenkul portföyü."
+      },
+      {
+        id: "EKGYO", reg: "const", short: "EMLAK KONUT (TR)", title: "EMLAK KONUT GYO (BIST: EKGYO)", sub: "Türkiye'nin En Büyük Gayrimenkul Yatırım Ortaklığı",
+        tv: "BIST:EKGYO", tvInterval: "1", yahoo: "EKGYO.IS", unit: "₺",
+        health: "warn", healthLabel: "PROJE TESLİMİ & FAİZ HASSASİYETİ",
+        debt: "Devasa arsa stoğu ve devam eden şantiyeler nedeniyle yüksek işletme sermayesi kullanıyor; yüksek faiz ortamı satış hızını etkiliyor.",
+        payCap: "Arsa satış gelirleri ve hakedişlerle borcunu çeviriyor ancak nakit akışı proje teslim takvimine ve faiz indirimlerine duyarlı.",
+        stage: "YENİ İHALE & TESLİM DÖNEMİ",
+        projects: "İstanbul ve Anadolu'daki büyük ölçekli gelir paylaşımı projeleri, deprem bölgesi taahhüt işleri ve yeni arsa ihaleleri."
+      },
+      {
+        id: "TRGYO", reg: "const", short: "TORUNLAR GYO (TR)", title: "TORUNLAR GYO (BIST: TRGYO)", sub: "AVM, Ofis & Karma Konut Projeleri",
+        tv: "BIST:TRGYO", tvInterval: "1", yahoo: "TRGYO.IS", unit: "₺",
+        health: "ok", healthLabel: "BORÇ AZALDI / KİRA GELİRİ GÜÇLÜ",
+        debt: "Geçmiş yıllardaki döviz borcunu büyük oranda eritti; AVM kira gelirleriyle düzenli nakit üretiyor.",
+        payCap: "Kira tahsilatları borç servisini rahatlıkla karşılıyor; geçmişe göre çok daha düşük kaldıraçlı.",
+        stage: "5. LEVENT & AVM DOLULUĞU",
+        projects: "5. Levent konut etabı teslimleri, Mall of İstanbul ve Torium AVM'lerde %98 üzeri doluluk oranı ile kira artışı."
+      },
+
+      // YENİ HALKA ARZLAR
+      {
+        id: "ARM", reg: "ipo", short: "ARM HOLDINGS (ABD)", title: "ARM HOLDINGS PLC (NASDAQ: ARM)", sub: "Yeni Nesil Çip Mimarisi • AI Lisansları",
+        tv: "NASDAQ:ARM", tvInterval: "1", yahoo: "ARM", unit: "$",
+        health: "ok", healthLabel: "SIFIR BORÇ / %95 BRÜT MARJ",
+        debt: "Halka arz sonrası kasası nakit dolu, finansal borcu bulunmuyor ve lisans modeliyle yüksek nakit üretiyor.",
+        payCap: "Borç riski yok; araştırma-geliştirme yatırımlarını kendi nakdiyle yapıyor.",
+        stage: "V9 AI MİMARİ GEÇİŞİ",
+        projects: "Tüm akıllı telefonlar ve yeni yapay zeka sunucu işlemcilerinde Armv9 lisans ücretlerinin iki katına çıkması."
+      },
+      {
+        id: "RBRK", reg: "ipo", short: "RUBRIK AI (ABD)", title: "RUBRIK INC (NYSE: RBRK)", sub: "Yeni Halka Arz • Siber Güvenlik & Veri Koruması",
+        tv: "NYSE:RBRK", tvInterval: "1", yahoo: "RBRK", unit: "$",
+        health: "warn", healthLabel: "HIZLI BÜYÜME / AR-GE YATIRIMI",
+        debt: "Halka arz geliriyle kasasında güçlü nakit var ancak agresif büyüme harcamaları nedeniyle henüz net kâra geçiş aşamasında.",
+        payCap: "Mevcut nakit rezervi önümüzdeki yılların operasyonlarını ve borç ödemelerini rahat karşılıyor.",
+        stage: "BULUT GÜVENLİK ABONELİĞİ",
+        projects: "Microsoft destekli yapay zeka veri güvenliği platformu ve yıllık tekrarlayan abonelik gelirlerinde %40 üzeri büyüme."
+      },
+      {
+        id: "OBAMS", reg: "ipo", short: "OBA MAKARNA (TR)", title: "OBA MAKARNA (BIST: OBAMS)", sub: "BIST • İhracat Lideri Gıda Üreticisi",
+        tv: "BIST:OBAMS", tvInterval: "1", yahoo: "OBAMS.IS", unit: "₺",
+        health: "ok", healthLabel: "HALKA ARZ NAKDİ & İHRACAT",
+        debt: "Halka arz gelirinin önemli kısmı finansal borç kapatma ve işletme sermayesinde kullanıldı; 100+ ülkeye ihracat yapıyor.",
+        payCap: "İhracat tahsilatları ile kısa vadeli yükümlülüklerini dengeli şekilde ödüyor.",
+        stage: "KAPASİTE & GÜNEŞ ENERJİSİ",
+        projects: "Sakarya ve Gaziantep fabrikalarında modernizasyon, üretim kapasitesi artışı ve çatı GES yatırımları."
+      },
+
+      // ABD / ÇİN / ORTADOĞU (1D DESTEKLİ CFD/ENDEKS SEMBOLLERİ)
+      {
+        id: "NDX", reg: "global", short: "NASDAQ 100 (ABD)", title: "NASDAQ 100 (ABD TEKNOLOJİ)", sub: "1D Canlı • Apple, NVIDIA, Microsoft Endeksi",
+        tv: "FOREXCOM:NSXUSD", tvInterval: "1", yahoo: "^IXIC", unit: "$",
         health: "ok", healthLabel: "KÂR BÜYÜMESİ GÜÇLÜ",
         debt: "Endeksi taşıyan dev teknoloji şirketleri yüksek nakit rezervlerine sahip.",
         payCap: "Yapay zeka yatırımlarını borçlanmadan kendi nakit akışlarıyla karşılıyorlar.",
@@ -771,8 +768,8 @@ id: "ENKAI", reg: "const", short: "ENKA İNŞAAT (TR)", title: "ENKA İNŞAAT VE
         projects: "Veri merkezi altyapı harcamaları, otonom sistemler ve kurumsal yazılım dönüşümü."
       },
       {
-        id: "HSI", reg: "global", short: "HANG SENG (ÇİN)", title: "HANG SENG ENDEKSİ (ÇİN / HK)", sub: "Alibaba, Tencent, BYD ve Çin Devleri",
-        tv: "HSI:HSI", yahoo: "^HSI", unit: "HK$",
+        id: "HK50", reg: "global", short: "HANG SENG (ÇİN)", title: "HANG SENG 50 (ÇİN / HONG KONG)", sub: "1D Canlı • Alibaba, Tencent, BYD Endeksi",
+        tv: "FOREXCOM:HK50", tvInterval: "1", yahoo: "^HSI", unit: "HK$",
         health: "warn", healthLabel: "TEŞVİK PAKETİ & EMLAK RİSKİ",
         debt: "Çin teknoloji şirketleri nakit zengini ancak Çin emlak sektöründeki borç krizi endekste dalgalanma yaratıyor.",
         payCap: "Kamu teşvik paketleri ve faiz indirimleri piyasayı desteklemeye çalışıyor.",
@@ -780,18 +777,27 @@ id: "ENKAI", reg: "const", short: "ENKA İNŞAAT (TR)", title: "ENKA İNŞAAT VE
         projects: "Çin hükümetinin iç tüketimi canlandırma paketleri, elektrikli araç ve yerli yarı iletken yatırımları."
       },
       {
-        id: "TASI", reg: "global", short: "SUUDİ TASI (ORTADOĞU)", title: "TADAWUL ALL SHARE (SUUDİ ARABİSTAN)", sub: "Saudi Aramco & Vizyon 2030 Şirketleri",
-        tv: "TADAWUL:TASI", yahoo: "^TASI.SR", unit: "SAR",
-        health: "ok", healthLabel: "DEV KAMU YATIRIM FONU",
-        debt: "Kamu destekli dev şirketler düşük borç ve yüksek temettü verimiyle işlem görüyor.",
-        payCap: "Petrol ve kamu fonu (PIF) likiditesi projelerin finansmanını garanti altına alıyor.",
-        stage: "VİZYON 2030 MEGA PROJELER",
-        projects: "NEOM akıllı şehir altyapısı, turizm, yenilenebilir enerji ve petrokimya dönüşüm yatırımları."
+id: "BABA", reg: "global", short: "ALIBABA (ÇİN)", title: "ALIBABA GROUP (NYSE: BABA)", sub: "1D Canlı • Çin E-Ticaret & Yapay Zeka Devi",
+        tv: "NYSE:BABA", tvInterval: "1", yahoo: "BABA", unit: "$",
+        health: "ok", healthLabel: "80+ MİLYAR $ NAKİT REZERVİ",
+        debt: "Dünyanın en yüksek nakit rezervine sahip şirketlerinden biri; net nakit fazlası çok yüksek.",
+        payCap: "Borç ödeme sorunu yok; milyarlarca dolarlık hisse geri alımı yürütüyor.",
+        stage: "QWEN AI & BULUT BÜYÜMESİ",
+        projects: "Qwen yapay zeka modelleri, Alibaba Cloud veri merkezleri ve uluslararası AliExpress/Trendyol lojistik yatırımları."
+      },
+      {
+        id: "UKOIL", reg: "global", short: "BRENT PETROL (ORTADOĞU)", title: "BRENT HAM PETROL (ORTADOĞU)", sub: "1D Canlı • Suudi Arabistan & Körfez Referansı",
+        tv: "TVC:UKOIL", tvInterval: "1", yahoo: "BZ=F", unit: "$",
+        health: "ok", healthLabel: "OPEC+ ARZ KONTROLÜ",
+        debt: "Ortadoğu enerji devleri (Aramco vb.) düşük üretim maliyeti ve yüksek nakit akışıyla çalışıyor.",
+        payCap: "Körfez ülkelerinin mega projeleri doğrudan petrol ve doğalgaz gelirleriyle finanse ediliyor.",
+        stage: "VİZYON 2030 & ENERJİ",
+        projects: "OPEC+ üretim kotaları, rafineri kapasite artırımları ve Körfez bölgesi altyapı yatırımları."
       }
     ];
 
-    let currentRegion = "defense";
-    let selectedId = "ASELS";
+    let currentRegion = "crypto";
+    let selectedId = "BTC";
     let marketCache = {};
     let activePos = null;
     let usdTryRate = 36.20;
@@ -852,14 +858,14 @@ id: "ENKAI", reg: "const", short: "ENKA İNŞAAT (TR)", title: "ENKA İNŞAAT VE
     }
 
     function loadTVWidgets() {
-const asset = ASSETS.find(a => a.id === selectedId);
+      const asset = ASSETS.find(a => a.id === selectedId);
       const wrap = document.getElementById("tvChartContainer");
       wrap.innerHTML = '<div id="tv_box" style="width:100%;height:100%;"></div>';
       if (typeof TradingView !== "undefined") {
         new TradingView.widget({
           autosize: true,
           symbol: asset.tv,
-          interval: "1",
+          interval: asset.tvInterval || "1",
           timezone: "Europe/Istanbul",
           theme: "dark",
           style: "1",
@@ -919,8 +925,12 @@ const asset = ASSETS.find(a => a.id === selectedId);
           });
           prevClose = closes[0];
         } else {
+          // 5 saniyelik zaman aşımı ile hızlı Yahoo kontrolü (seans kapalıysa bekleme yapmaz)
+          const controller = new AbortController();
+          const tid = setTimeout(() => controller.abort(), 4500);
           const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(asset.yahoo)}?interval=1m&range=1d`;
-          const res = await fetch(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`);
+          const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, { signal: controller.signal });
+          clearTimeout(tid);
           const json = await res.json();
           const result = json.chart.result[0];
           const rawCloses = result.indicators.quote[0].close.filter(v => v !== null);
@@ -934,15 +944,20 @@ const asset = ASSETS.find(a => a.id === selectedId);
 
         if (closes.length >= 5) {
           computeSignal(asset, closes, prevClose);
+          const now = new Date();
+          document.getElementById("syncStatus").textContent = `● 1D CANLI (${now.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit', second:'2-digit'})})`;
+        } else {
+          throw new Error("Seans dışı");
         }
-        const now = new Date();
-        document.getElementById("syncStatus").textContent = `● 1D CANLI (${now.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit', second:'2-digit'})})`;
       } catch (err) {
+        const banner = document.getElementById("decisionBanner");
+        banner.className = "decision-banner dec-wait";
         document.getElementById("livePrice").textContent = "Grafikte";
-        document.getElementById("liveChg").textContent = "Seans / Akış";
-        document.getElementById("decKicker").textContent = "BORSA SEANS DIŞI VEYA GECİKMELİ AKIŞ";
-        document.getElementById("decMain").textContent = "📊 ALTTAKİ PROJE RÖNTGENİNİ & İBREYİ İZLE";
-        document.getElementById("decReason").textContent = "İlgili borsa seans dışında olabilir; şirket proje & borç analizi aşağıda aktif, Kripto (7/24) canlıdır.";
+        document.getElementById("liveChg").textContent = "Seans Bekleniyor";
+        document.getElementById("liveChg").style.color = "var(--amber)";
+        document.getElementById("decKicker").textContent = "BORSA SEANS DIŞI (GECE SAATİ)";
+        document.getElementById("decMain").textContent = "⏸️ SEANS AÇILINCA 1D AL/SAT BAŞLAYACAK";
+        document.getElementById("decReason").textContent = "Şu an ilgili ülke borsası kapalı olduğu için 1D sinyal üretmiyor. 7/24 açık Kripto veya Altın sekmesine geçebilirsiniz.";
       }
     }
 
@@ -975,11 +990,11 @@ const asset = ASSETS.find(a => a.id === selectedId);
         stopPrice = Math.min(prev1, ema12) * 0.9985;
         if (prev2 < prev1 && current > prev1) {
           kicker = "🔥 1D DİPTEN YUKARI DÖNÜŞ BAŞLADI!";
-          headline = "🟢 ŞU AN LONG GİR — TAM ZAMANI";
+          headline = "🟢 ŞU AN LONG GİR (AL) — TAM ZAMANI";
           reason = `1 dakikalık grafikte düşüş bitti, yükseliş başladı. ${formatPrice(stopPrice)} altında kapanış olmadıkça yön yukarı.`;
         } else {
           kicker = "📈 1D YÜKSELİŞ TRENDİ AKTİF";
-          headline = "🟢 LONG YÖNÜ AKTİF (ALIM BÖLGESİ)";
+          headline = "🟢 LONG (AL) YÖNÜ AKTİF";
           reason = `Anlık fiyat (${formatPrice(current)}) 1 dakikalık ortalamanın üzerinde güçlü kalıyor.`;
         }
       } else if (current < ema5 && current <= prev1 && rsi > 25) {
@@ -987,11 +1002,11 @@ const asset = ASSETS.find(a => a.id === selectedId);
         stopPrice = Math.max(prev1, ema12) * 1.0015;
         if (prev2 > prev1 && current < prev1) {
           kicker = "🔥 1D ZİRVEDEN AŞAĞI DÖNÜŞ BAŞLADI!";
-          headline = "🔴 ŞU AN SHORT GİR — TAM ZAMANI";
+          headline = "🔴 ŞU AN SHORT GİR (SAT) — TAM ZAMANI";
           reason = `1 dakikalık grafikte yükseliş tükendi, düşüş başladı. ${formatPrice(stopPrice)} üzerine çıkmadıkça düşüş sürer.`;
         } else {
           kicker = "📉 1D DÜŞÜŞ TRENDİ AKTİF";
-          headline = "🔴 SHORT YÖNÜ AKTİF (SATIŞ BÖLGESİ)";
+          headline = "🔴 SHORT (SAT) YÖNÜ AKTİF";
           reason = `1 dakikalık mumlarda satış baskısı sürüyor.`;
         }
       }
@@ -1025,7 +1040,7 @@ const asset = ASSETS.find(a => a.id === selectedId);
           activePos.exitMsg = `🚨 1D DÜŞÜŞ BİTTİ, YÜKSELİŞ BAŞLADI — HEMEN SHORT KAPAT! (Dip: ${formatPrice(activePos.peakPrice)})`;
         } else {
           activePos.exitAlert = false;
-        }
+}
       }
     }
 
